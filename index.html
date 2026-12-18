@@ -501,7 +501,7 @@ html[data-theme=plan] .plot,html[data-theme=plan] .num,html[data-theme=plan] .li
   background-repeat:no-repeat;background-size:14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px;
   background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
 html[data-theme=plan] .hometitle{font-size:clamp(36px,5.5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
-html[data-theme=plan] .hometitle::before{content:"DWG No. RHS-001  ·  현장 음향 측정  ·  SHEET 1 OF 8  ·  SCALE 1:1  ·  REV 1.0";display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.22em;color:#FF6A3D;margin-bottom:14px}
+html[data-theme=plan] .hometitle::before{content:"DWG No. RHS-001  ·  현장 음향 측정  ·  SHEET 1 OF 8  ·  SCALE 1:1  ·  REV 1.1";display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.22em;color:#FF6A3D;margin-bottom:14px}
 html[data-theme=plan] .homegrid{gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);background:rgba(11,22,34,.8);counter-reset:hc}
 html[data-theme=plan] .homegrid .homecard{counter-increment:hc;position:relative;background:transparent;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:26px 22px 34px}
 html[data-theme=plan] .homegrid .homecard::before{content:counter(hc,decimal-leading-zero);position:absolute;right:16px;top:10px;font-family:var(--mono);font-size:32px;color:var(--gold)}
@@ -545,6 +545,51 @@ html[data-theme=plan] .chipbtn.on,html[data-theme=plan] .libtag{background:var(-
 @media (max-width:640px){.pguide{flex-wrap:wrap;padding:14px}.pg-ic{width:44px;height:44px}.pg-tx{flex-basis:calc(100% - 64px)}.pg-ok{margin-left:auto}.pg-tx li{border-radius:12px;width:100%}}
 html[data-theme=plan] .pguide{background:rgba(11,22,34,.86);border-color:var(--line2);border-left-color:#FF6A3D}
 html[data-theme=plan] .pguide.mini{background:transparent}
+
+/* ---------- v1.1: 단순한 화면 — 서랍형 ---------- */
+header.top{flex-wrap:nowrap;gap:10px;min-height:60px}
+header.top .brand{cursor:pointer} header.top .brand div{display:none}
+#pageTitle{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:20px;font-weight:700;color:var(--text);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pageTitle .ic{color:var(--gold);flex-shrink:0}
+#menuBtn{flex-shrink:0}
+#sideBtn span,#runLabel{display:none} #sideBtn,#runBtn{padding:0;width:44px;justify-content:center;flex-shrink:0}
+#genBtn{display:none} #app.gen-on #genBtn,#app[data-mode=tf] #genBtn,#app[data-mode=ir] #genBtn,#app[data-mode=rta] #genBtn{display:inline-flex}
+#app[data-mode=home] #genBtn,#app[data-mode=lib] #genBtn,#app[data-mode=sti] #genBtn{display:none !important}
+#guideBtn{display:none !important}
+.delaybox{display:none} #app[data-mode=tf] .delaybox,#app[data-mode=ir] .delaybox{display:flex}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text2);font-size:13px;white-space:nowrap;flex-shrink:0}
+.pill.ok{color:var(--live);border-color:var(--ok-line)} .pill.warn{color:var(--amber);border-color:var(--warn-line)} .pill.bad{color:var(--rose);border-color:var(--bad-line);background:var(--bad-bg)}
+#app[data-mode=home] .pill,#app[data-mode=lib] .pill{display:none}
+.checks{display:none} #app.show-checks .checks{display:flex} #app[data-mode=home] .checks,#app[data-mode=lib] .checks{display:none !important}
+@media (max-width:760px){#menuBtn span{display:none} #menuBtn{width:44px;padding:0;justify-content:center} .pill span{display:none} .pill{padding:0 9px} header.top .meters{display:none} #pageTitle{font-size:18px}}
+/* 서랍 공통 */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:28;opacity:0;visibility:hidden;transition:opacity .2s}
+#app.show-nav #scrim,#app.show-side #scrim{opacity:1;visibility:visible}
+.drawer{position:fixed !important;top:0;bottom:0;z-index:30;width:min(380px,90vw);max-width:none !important;display:flex !important;flex-direction:column;gap:0 !important;padding:0 !important;background:var(--panel) !important;overflow-y:auto;visibility:hidden;transition:transform .22s ease,visibility .22s;box-shadow:0 0 40px rgba(0,0,0,.45)}
+.drawer.left{left:0;transform:translateX(-102%);border-right:1px solid var(--line2)} .drawer.right{right:0;transform:translateX(102%);border-left:1px solid var(--line2)}
+#app.show-nav .drawer.left,#app.show-side .drawer.right{transform:none;visibility:visible}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.dhead b{font-family:var(--display);font-size:19px}
+#navDrawer .modes{display:flex !important;flex-direction:column;align-items:stretch;gap:2px;padding:10px !important;border:0 !important;background:transparent !important;overflow:visible;border-radius:0}
+#navDrawer .modes button{justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:16px;flex:none;border:0;font-family:var(--sans)}
+#navDrawer .modes button .ic{width:20px;height:20px;color:var(--gold)}
+#navDrawer .modes button[aria-current=page] .ic{color:inherit}
+.navgroup{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--text3);padding:16px 14px 6px}
+/* 접이식 서랍(옵션) */
+details.opt{border:1px solid var(--line2);background:var(--panel);border-radius:12px}
+details.opt>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 14px;cursor:pointer;font-size:15px}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary b{font-weight:500;white-space:nowrap} details.opt>summary>.ic:first-child{color:var(--gold)}
+details.opt>summary .st{flex:1;min-width:0;text-align:right;color:var(--text2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.opt>summary>.ic:last-child{color:var(--text3);transition:transform .15s} details.opt[open]>summary>.ic:last-child{transform:rotate(90deg)}
+.optbody{display:flex;flex-direction:column;gap:12px;padding:6px 14px 14px;border-top:1px solid var(--line)}
+aside.side details.opt{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+aside.side details.opt>summary{min-height:54px;padding:6px 18px} aside.side .optbody{padding:10px 18px 18px;border-top:0}
+aside.side .themerow .label{display:none}
+.tools.primary{gap:10px}
+main{gap:12px}
+html[data-theme=plan] details.opt{background:rgba(11,22,34,.86)} html[data-theme=plan] aside.side details.opt{background:transparent}
+@media (max-width:760px){header.top .brand{display:none} header.top{padding-left:10px;padding-right:10px}}
 </style>
 </head>
 <body>
@@ -552,7 +597,7 @@ html[data-theme=plan] .pguide.mini{background:transparent}
   <header class="top">
     <div class="brand">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#CFAE72" stroke-width="1.4"/><path d="M6 18l3-6 3 4 3-8 3 6 4-3" stroke="#CFAE72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v1.0</small></div>
+      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v1.1</small></div>
     </div>
     <nav class="modes" aria-label="측정 모드">
       <button type="button" data-mode="home" aria-current="page">홈</button>
@@ -832,7 +877,7 @@ html[data-theme=plan] .pguide.mini{background:transparent}
 
 <div class="overlay" id="startOv">
   <div class="start">
-    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v1.0</small></h1>
+    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v1.1</small></h1>
     <ul>
       <li>맥 · 윈도 (Chrome · Edge · Safari), 아이폰 · 아이패드 (Safari), 안드로이드 (Chrome) 에서 동작합니다.</li>
       
@@ -1571,6 +1616,7 @@ function setGen(on) {
   updateGenButton(); renderChecks();
 }
 function updateGenButton() {
+  $('app').classList.toggle('gen-on', !!S.genOn);
   const names = { pink: '핑크 노이즈', white: '화이트 노이즈', sine: '사인 ' + fmtHz(S.gen.freq) };
   $('genLabel').textContent = S.genOn ? names[S.gen.type] + ' · ' + minus(S.gen.level) + ' dBFS' : '발생기';
   $('genBtn').classList.toggle('on', S.genOn);
@@ -2382,6 +2428,93 @@ function setupIcons() {
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 }
 
+/* ---------- v1.1: 화면 단순화 — 메뉴 서랍 · 설정 서랍 · 화면별 옵션 서랍 ---------- */
+Object.assign(ICONS, {
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M9 6l6 6-6 6"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>', warn: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>', opt: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+});
+const OPT = [];   // { el: 상태 글자 칸, fn: 지금 상태를 한 줄로 }
+function mkDrawer(title, icon, stateFn, open) {
+  const d = document.createElement('details'); d.className = 'opt'; if (open) d.open = true;
+  const s = document.createElement('summary'); s.innerHTML = svgIcon(icon || 'opt', 17) + '<b></b><span class="st"></span>' + svgIcon('chev', 16);
+  s.querySelector('b').textContent = title; d.appendChild(s);
+  if (stateFn) OPT.push({ el: s.querySelector('.st'), fn: stateFn });
+  const body = document.createElement('div'); body.className = 'optbody'; d.appendChild(body);
+  d.addEventListener('toggle', () => requestAnimationFrame(() => { Object.values(P).forEach(p => p.resize()); if (!S.running) render(); }));
+  return { d, body };
+}
+const selText = (id) => { const e = $(id); return e && e.selectedOptions[0] ? e.selectedOptions[0].textContent.replace(/\s*\(.*\)$/, '') : ''; };
+function updateOptStates() { for (const o of OPT) { let t = ''; try { t = o.fn(); } catch (e) { /* */ } if (o.el.textContent !== t) o.el.textContent = t; } }
+function simplifyUI() {
+  const app = $('app'), header = document.querySelector('header.top'), nav = document.querySelector('nav.modes');
+  const view = (m) => document.querySelector('main section[data-view="' + m + '"]');
+  // 1) 화면 고르기 = 왼쪽 서랍
+  const scrim = document.createElement('div'); scrim.id = 'scrim'; app.appendChild(scrim);
+  const nd = document.createElement('div'); nd.id = 'navDrawer'; nd.className = 'drawer left'; nd.setAttribute('aria-label', '화면 고르기');
+  nd.innerHTML = '<div class="dhead"><b>화면 고르기</b><button type="button" class="btn sm icon" id="navClose" aria-label="닫기">' + svgIcon('close', 16) + '</button></div>';
+  nd.appendChild(nav); app.appendChild(nd);
+  for (const [m, label] of [['ring', '쉬운 측정'], ['rta', '전문가'], ['lib', '보관']]) { const g = document.createElement('span'); g.className = 'navgroup'; g.textContent = label; nav.insertBefore(g, nav.querySelector('button[data-mode="' + m + '"]')); }
+  const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn'; mb.id = 'menuBtn'; mb.innerHTML = svgIcon('menu', 18) + '<span>메뉴</span>'; mb.setAttribute('aria-label', '화면 고르기 열기');
+  header.insertBefore(mb, header.firstChild);
+  const pt = document.createElement('div'); pt.id = 'pageTitle'; header.insertBefore(pt, header.querySelector('.spacer'));
+  const pill = document.createElement('button'); pill.type = 'button'; pill.id = 'statusPill'; pill.className = 'pill'; header.insertBefore(pill, header.querySelector('.meters'));
+  const closeAll = () => { app.classList.remove('show-nav', 'show-side'); $('sideBtn').classList.remove('on'); };
+  mb.onclick = () => { app.classList.remove('show-side'); app.classList.add('show-nav'); };
+  $('navClose').onclick = closeAll; scrim.onclick = closeAll;
+  nav.addEventListener('click', (e) => { if (e.target.closest('button')) app.classList.remove('show-nav'); });
+  document.querySelector('.brand').onclick = () => setMode('home');
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  pill.onclick = () => app.classList.toggle('show-checks');
+  $('sideBtn').setAttribute('aria-label', '설정 열기'); $('runBtn').setAttribute('aria-label', '측정 멈춤 · 다시 시작');
+  // 2) 설정 = 오른쪽 서랍, 안은 접이식
+  const side = $('side'); side.classList.add('drawer', 'right');
+  side.querySelectorAll('.hair').forEach(h => h.remove());
+  const th = document.createElement('section'); th.className = 'sec'; th.innerHTML = '<h3>화면 테마</h3>'; th.appendChild($('themeRow')); side.appendChild(th);
+  const SIDE_STATE = { '측정 설정': () => srcName(S.refSrc) + ' → ' + srcName(S.measSrc), '신호 발생기': () => S.genOn ? '켜짐 · ' + selText('genType') : '꺼짐', '화면 테마': () => THEMES[S.theme] || '', '마이크 보정': () => S.calName ? '적용됨' : '없음', '흔적': () => traces.filter(t => t.on).length + '개 보는 중' };
+  const SIDE_ICON = { '측정 설정': 'opt', '신호 발생기': 'rt', '화면 테마': 'home', '마이크 보정': 'spl', '기록 옮기기': 'down', '흔적': 'tf' };
+  [...side.querySelectorAll('section.sec')].forEach(sec => {
+    const h3 = sec.querySelector('h3'), title = h3.firstChild.textContent.trim();
+    const { d, body } = mkDrawer(title, SIDE_ICON[title], SIDE_STATE[title]);
+    [...h3.childNodes].slice(1).forEach(n => { if (n.nodeType === 1) body.appendChild(n); });
+    h3.remove(); while (sec.firstChild) body.appendChild(sec.firstChild);
+    if (sec.id) d.id = sec.id; sec.replaceWith(d);
+  });
+  const dh = document.createElement('div'); dh.className = 'dhead'; dh.innerHTML = '<b>설정</b><button type="button" class="btn sm icon" id="sideClose" aria-label="닫기">' + svgIcon('close', 16) + '</button>';
+  side.insertBefore(dh, side.firstChild); $('sideClose').onclick = closeAll;
+  // 3) 화면별: 주요 단추만 남기고 나머지는 «옵션» 서랍으로
+  const fold = (m, title, icon, stateFn, pick) => {
+    const sec = view(m); if (!sec) return; const nodes = pick(sec).filter(Boolean); if (!nodes.length) return;
+    const { d, body } = mkDrawer(title, icon, stateFn); sec.insertBefore(d, nodes[0]); nodes.forEach(n => body.appendChild(n)); return d;
+  };
+  const kids = (sec, sel) => [...sec.children].filter(c => c.matches(sel));
+  fold('rta', '그래프 옵션', 'opt', () => [selText('rtaType'), selText('rtaSpeed'), selText('rtaBand'), S.rtaW === 'Z' ? '' : S.rtaW + ' 가중'].filter(Boolean).join(' · '), s => kids(s, '.tools'));
+  fold('ir', '보기 옵션', 'opt', () => S.irEtc ? 'ETC (dB)' : '선형', s => kids(s, '.tools'));
+  fold('spl', '옵션 · 보정 · 리포트', 'opt', () => S.splW + ' · ' + (S.splT === 'F' ? 'Fast' : 'Slow') + ' · 목표 ' + S.splTarget + ' dB · ' + (S.calOffset == null ? '보정 전' : '보정됨'), s => [...kids(s, '.tools'), ...kids(s, 'p.note')]);
+  { const s = view('ring'), t = kids(s, '.tools'), ph = kids(s, '.ph');
+    fold('ring', '공간 기록', 'lib', () => (S.space || '공간 이름 없음') + ' · ' + spaceCards().length + '개', () => [ph[1], t[1], $('cardList')]);
+    fold('ring', '찾는 방식', 'opt', () => S.ringSens ? '링아웃 (민감)' : '공연 중 (보수적)', () => [t[0]]); }
+  { const s = view('bal'), t = kids(s, '.tools')[0]; const pr = document.createElement('div'); pr.className = 'tools primary'; s.insertBefore(pr, t); pr.appendChild($('balPink'));
+    fold('bal', '도움말', 'info', null, () => [t, ...kids(s, 'p.note')]); }
+  fold('multi', '도움말', 'info', null, s => kids(s, 'p.note'));
+  for (const m of ['rt', 'sti']) { const s = view(m); fold(m, '음역별 표 · 도움말', 'rta', null, () => [...kids(s, '.tablebox'), ...kids(s, 'p.note')]); }
+  fold('lib', '도움말', 'info', null, s => kids(s, 'p.note'));
+  document.addEventListener('change', () => setTimeout(updateOptStates, 0)); document.addEventListener('click', () => setTimeout(updateOptStates, 30));
+}
+function afterMode() {
+  const m = S.mode, b = document.querySelector('.modes button[data-mode="' + m + '"]'), pt = $('pageTitle');
+  if (pt) pt.innerHTML = (ICONS[m] ? svgIcon(m, 20) : '') + '<b></b>', pt.querySelector('b').textContent = b ? b.textContent.trim() : '';
+  $('app').classList.remove('show-nav'); updateOptStates();
+}
+function updateStatusPill() {
+  const pill = $('statusPill'); if (!pill) return;
+  const box = $('checks'), bad = box.querySelectorAll('.chip.bad').length, warn = box.querySelectorAll('.chip.warn').length;
+  const tone = bad ? 'bad' : warn ? 'warn' : 'ok';
+  pill.className = 'pill ' + tone; pill.innerHTML = svgIcon(tone === 'ok' ? 'ok' : 'warn', 16) + '<span></span>';
+  pill.querySelector('span').textContent = !AE.track ? '장비' : bad ? '장비 확인 필요' : warn ? '장비 주의 ' + warn : '장비 정상';
+  pill.setAttribute('aria-label', '장비 상태 자세히 보기');
+  if (bad) $('app').classList.add('show-checks');
+}
+
 /* ---------- 저장함 (v0.5): 측정값 + 그때 설정을 함께 저장 · 불러오기 · 겹쳐 보기 ---------- */
 const LIB_TYPES = { ring: '하울링', spl: '음량', bal: '균형', rt: '잔향', sti: '말소리', rta: 'RTA', tf: '전달함수' };
 const LIB = { filter: 'all', space: '', sig: '', armDel: null };
@@ -2717,6 +2850,7 @@ function renderChecks() {
     for (const [k, t] of items) box.appendChild(chip(t, usbChecks[k] ? 'ok' : 'warn', () => { usbChecks[k] = !usbChecks[k]; store.set('sa.usbpre', usbChecks); renderChecks(); }, usbChecks[k]));
   }
   $('devState').textContent = (sr / 1000) + ' kHz · ' + srcName(S.refSrc) + ' → ' + srcName(S.measSrc);
+  updateStatusPill();
 }
 
 /* ---------------- 흔적 ---------------- */
@@ -2865,7 +2999,7 @@ function setMode(m) {
   if (m === 'multi') MULTI.sig = '';
   if (m === 'ring') renderCards();
   if (m === 'lib' || m === 'home') { LIB.armDel = null; renderLib(); }
-  updateSaveBtn(); renderOvl(); renderGuide();
+  updateSaveBtn(); renderOvl(); renderGuide(); afterMode();
   if (AE.track) renderChecks();
   updateCoach();
   document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-current', b.dataset.mode === m ? 'page' : 'false'));
@@ -3031,7 +3165,7 @@ function init() {
   if (location.protocol === 'file:' && IS_MOBILE) { $('startErr').textContent = errorText({ name: 'NoMedia' }); $('startErr').classList.remove('hidden'); }
   window.addEventListener('resize', () => { if (!S.running) render(); });
 }
-const init2 = () => { if (!S.themeSet) { S.theme = 'plan'; S.themeSet = true; } setupIcons(); init(); applyTheme(S.theme); saveSettings(); };
+const init2 = () => { if (!S.themeSet) { S.theme = 'plan'; S.themeSet = true; } setupIcons(); simplifyUI(); init(); applyTheme(S.theme); saveSettings(); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init2); else init2();
 })();
 
