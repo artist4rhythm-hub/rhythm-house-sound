@@ -368,6 +368,120 @@ html[data-theme=paper] .num.hero{background:#FAF8F3;border-color:#1B1A17} html[d
 html[data-theme=paper] .plot{border-color:#1B1A17;border-radius:4px}
 html[data-theme=paper] .coach{font-family:var(--display);font-size:17px}
 html[data-theme=paper] .chipbtn.on{background:#151412;color:#FAF8F3;border-color:#151412}
+
+/* ---------- v0.8: 아방가르드 + 전시실 + 설계도 테마 3종 ---------- */
+/* 모서리 맞춤 표시(재단선) — 카드 · 그래프 공통 */
+html[data-theme=draft] .homecard,html[data-theme=draft] .plot,html[data-theme=draft] .num,html[data-theme=draft] .libitem,
+html[data-theme=museum] .plot,html[data-theme=museum] .num.hero,
+html[data-theme=vellum] .homecard,html[data-theme=vellum] .plot,html[data-theme=vellum] .num,html[data-theme=vellum] .libitem{
+  background-image:linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk));
+  background-repeat:no-repeat;
+  background-size:14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px;
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
+}
+html[data-theme=draft] .homegrid,html[data-theme=museum] .homegrid,html[data-theme=vellum] .homegrid{counter-reset:hc}
+html[data-theme=draft] .homegrid .homecard,html[data-theme=museum] .homegrid .homecard,html[data-theme=vellum] .homegrid .homecard{counter-increment:hc;position:relative}
+html[data-theme=draft] .hometitle::before,html[data-theme=museum] .hometitle::before,html[data-theme=vellum] .hometitle::before{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.22em;color:var(--gold);margin-bottom:14px}
+
+/* D · 도면 — 감청색 제도판, 가는 선, 치수 표기 */
+html[data-theme=draft]{
+  --bg:#081019; --panel:#0B1622; --panel2:#0F1D2C; --raise:#152638; --line:#1B3044; --line2:#3D607D;
+  --text:#EAF1F6; --text2:#9FB6C8; --text3:#7F99AD; --text-soft:#C6D6E2;
+  --gold:#E2C48A; --gold-ink:#10161C; --gold-soft:#17222B; --gold-line:#8C7648; --gold-hover:#EDD4A3;
+  --live:#7FE0FF; --amber:#FFB25C; --blue:#8FA8FF; --violet:#C7A6FF; --rose:#FF8A8A;
+  --ok-bg:#0A2330; --ok-line:#2B6F88; --warn-bg:#2A1E0C; --warn-line:#8A6326; --bad-bg:#2C1114; --bad-line:#8A3A3A; --lo-line:#3C4F96;
+  --overlay:rgba(8,16,25,.97); --grid:#122434; --grid2:#274560; --cursor:rgba(226,196,138,.85); --mk:#E2C48A;
+}
+html[data-theme=draft] body{background-image:linear-gradient(rgba(120,170,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,210,.07) 1px,transparent 1px),linear-gradient(rgba(120,170,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,210,.035) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+html[data-theme=draft] #app,html[data-theme=draft] main{background:transparent}
+html[data-theme=draft] *{border-radius:0 !important}
+html[data-theme=draft] .hometitle{font-size:clamp(34px,5vw,64px);font-weight:400;letter-spacing:-.03em;line-height:1.05}
+html[data-theme=draft] .hometitle::before{content:"SHEET 01 / 08  ·  RHYTHM HOUSE SOUND  ·  SCALE 1:1  ·  REV 0.8"}
+html[data-theme=draft] .homecard{background-color:rgba(11,22,34,.78);border:1px solid var(--line);padding:28px 24px}
+html[data-theme=draft] .homegrid .homecard::before{content:"FIG. " counter(hc,decimal-leading-zero);position:absolute;right:16px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--text3)}
+html[data-theme=draft] .homegrid .homecard::after{content:"";position:absolute;left:24px;right:24px;bottom:16px;height:7px;border-left:1px solid var(--line2);border-right:1px solid var(--line2);background:linear-gradient(var(--line2),var(--line2)) center/100% 1px no-repeat}
+html[data-theme=draft] .homecard .hi{background:transparent;border:1px solid var(--gold-line);color:var(--gold);width:44px;height:44px}
+html[data-theme=draft] .homecard b{font-size:22px;font-weight:500;letter-spacing:-.02em}
+html[data-theme=draft] .homecard .hn{font-family:var(--mono);font-size:11px;letter-spacing:.06em;margin-bottom:14px}
+html[data-theme=draft] .homecard:hover{border-color:var(--gold);background-color:rgba(23,34,43,.95)}
+html[data-theme=draft] .btn{border-color:var(--line2);font-family:var(--mono);letter-spacing:.02em}
+html[data-theme=draft] .modes{background:transparent;border-color:var(--line2)}
+html[data-theme=draft] .modes button{font-family:var(--mono);font-size:13px}
+html[data-theme=draft] .modes button[aria-current=page]{background:var(--gold);color:#10161C;border-color:var(--gold)}
+html[data-theme=draft] .num b{font-weight:400;letter-spacing:-.04em}
+html[data-theme=draft] .num small,html[data-theme=draft] .ph h2{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+html[data-theme=draft] .plot{background-color:rgba(8,16,25,.85)}
+html[data-theme=draft] .coach{font-size:15px;letter-spacing:.01em}
+
+/* E · 전시실 — 어두운 전시장 벽, 작품 캡션, 황동 한 줄 */
+html[data-theme=museum]{
+  --bg:#0D0C0B; --panel:#131211; --panel2:#191715; --raise:#211E1B; --line:#2A2622; --line2:#4A433A;
+  --text:#F1ECE3; --text2:#ADA598; --text3:#8F8779; --text-soft:#D2CABC;
+  --gold:#C9A45C; --gold-ink:#14100A; --gold-soft:#1E1911; --gold-line:#6E5A30; --gold-hover:#D8B777;
+  --live:#F1ECE3; --amber:#FF6A3D; --blue:#8FB0D8; --violet:#BDA7D8; --rose:#F08080;
+  --ok-bg:#151A16; --ok-line:#4B6A55; --warn-bg:#241A0E; --warn-line:#7A5A28; --bad-bg:#2A1210; --bad-line:#8A3B32; --lo-line:#3E5672;
+  --overlay:rgba(13,12,11,.97); --grid:#1C1A17; --grid2:#332E28; --cursor:rgba(255,106,61,.9); --mk:#C9A45C;
+  --display:'Noto Serif KR',serif;
+}
+html[data-theme=museum] *{border-radius:0 !important}
+html[data-theme=museum] main{padding-left:clamp(16px,5vw,72px);padding-right:clamp(16px,5vw,72px)}
+html[data-theme=museum] .hometitle{font-size:clamp(38px,6vw,80px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:18px 0 18px}
+html[data-theme=museum] .hometitle::before{content:"RHYTHM HOUSE  —  SOUND COLLECTION  —  GALLERY I"}
+html[data-theme=museum] .homegrid{gap:40px 32px}
+html[data-theme=museum] .homecard{background:transparent;border:0;border-top:1px solid var(--gold);padding:18px 0 8px;min-height:170px}
+html[data-theme=museum] .homegrid .homecard::before{content:"No. " counter(hc,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold)}
+html[data-theme=museum] .homecard .hi{display:none}
+html[data-theme=museum] .homecard b{font-family:var(--display);font-size:28px;font-weight:500;letter-spacing:-.03em}
+html[data-theme=museum] .homecard .hd{color:var(--text2);font-size:14px;max-width:34ch}
+html[data-theme=museum] .homecard .hn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text3)}
+html[data-theme=museum] .homecard:hover{background:transparent} html[data-theme=museum] .homecard:hover b{color:var(--gold)}
+html[data-theme=museum] .homecard.wide{border:1px solid var(--line2);padding:22px;margin-top:16px} html[data-theme=museum] .homecard.wide .hi{display:flex;background:transparent;border:1px solid var(--gold-line)}
+html[data-theme=museum] .btn{background:transparent;border-color:var(--line2);letter-spacing:.04em}
+html[data-theme=museum] .btn.gold{background:var(--gold);border-color:var(--gold)}
+html[data-theme=museum] .modes{background:transparent;border:0;border-bottom:1px solid var(--line2);padding:0;gap:4px}
+html[data-theme=museum] .modes button{border:0;border-bottom:2px solid transparent;background:transparent;letter-spacing:.04em}
+html[data-theme=museum] .modes button[aria-current=page]{background:transparent;color:var(--gold);border-bottom-color:var(--gold)}
+html[data-theme=museum] .coach{font-family:var(--display);font-size:18px;font-weight:500;padding-top:14px;padding-bottom:14px}
+html[data-theme=museum] .num{background-color:transparent;border:0;border-top:1px solid var(--line2)}
+html[data-theme=museum] .num.hero{border:1px solid var(--gold-line);background-color:var(--panel)}
+html[data-theme=museum] .num b{font-family:var(--display);font-weight:500;letter-spacing:-.03em}
+html[data-theme=museum] .num small,html[data-theme=museum] .ph h2{font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+html[data-theme=museum] .plot{border:1px solid var(--line2);background-color:#0A0908}
+html[data-theme=museum] .chipbtn.on{background:transparent;border-color:var(--gold);color:var(--gold)}
+
+/* F · 제도지 — 밝은 제도지 위 남색 잉크, 표제란, 주홍 점 하나 */
+html[data-theme=vellum]{
+  --bg:#EAE7DF; --panel:#F6F4EE; --panel2:#EFECE4; --raise:#E2DED3; --line:#CFCBBF; --line2:#16223F;
+  --text:#101B36; --text2:#4A5573; --text3:#5F6A86; --text-soft:#2A3554;
+  --gold:#16223F; --gold-ink:#F6F4EE; --gold-soft:#DFE3EE; --gold-line:#16223F; --gold-hover:#27376A;
+  --live:#1747C7; --amber:#D23A1C; --blue:#1747C7; --violet:#6A45C0; --rose:#C22B2B;
+  --ok-bg:#DDE6F7; --ok-line:#1747C7; --warn-bg:#F6E1DA; --warn-line:#D23A1C; --bad-bg:#F6D9D9; --bad-line:#C22B2B; --lo-line:#1747C7;
+  --overlay:rgba(234,231,223,.97); --grid:#DDD9CD; --grid2:#B9B5A8; --cursor:rgba(210,58,28,.9); --mk:#16223F;
+  --display:'Noto Serif KR',serif;
+}
+html[data-theme=vellum] body{background-image:linear-gradient(rgba(22,34,63,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(22,34,63,.10) 1px,transparent 1px),linear-gradient(rgba(22,34,63,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,34,63,.045) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+html[data-theme=vellum] #app,html[data-theme=vellum] main{background:transparent}
+html[data-theme=vellum] *{border-radius:0 !important}
+html[data-theme=vellum] .hometitle{font-size:clamp(36px,5.5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+html[data-theme=vellum] .hometitle::before{content:"DWG No. RHS-001  ·  현장 음향 측정  ·  SHEET 1 OF 8  ·  REV 0.8";color:#D23A1C}
+html[data-theme=vellum] .homegrid{gap:0;border-top:1.5px solid #16223F;border-left:1.5px solid #16223F;background:rgba(246,244,238,.82)}
+html[data-theme=vellum] .homecard{background-color:transparent;border:0;border-right:1.5px solid #16223F;border-bottom:1.5px solid #16223F;padding:26px 22px}
+html[data-theme=vellum] .homegrid .homecard::before{content:counter(hc,decimal-leading-zero);position:absolute;right:16px;top:12px;font-family:var(--mono);font-size:30px;color:#16223F}
+html[data-theme=vellum] .homecard .hi{background:transparent;border:1.5px solid #16223F;color:#16223F;border-radius:50% !important}
+html[data-theme=vellum] .homecard b{font-family:var(--display);font-size:24px;font-weight:700}
+html[data-theme=vellum] .homecard .hd{color:var(--text2)} html[data-theme=vellum] .homecard .hn{font-family:var(--mono);font-size:11px;color:#D23A1C}
+html[data-theme=vellum] .homecard:hover{background-color:#16223F} html[data-theme=vellum] .homecard:hover *{color:#F6F4EE !important;border-color:#F6F4EE !important}
+html[data-theme=vellum] .homecard.wide{border:1.5px solid #16223F;border-top:0;background-color:rgba(246,244,238,.82)}
+html[data-theme=vellum] .btn{background:transparent;border-color:#16223F;color:#101B36;font-family:var(--mono)}
+html[data-theme=vellum] .btn.gold{background:#D23A1C;border-color:#D23A1C;color:#FFF}
+html[data-theme=vellum] .btn.on{background:#16223F;color:#F6F4EE}
+html[data-theme=vellum] .modes{background:transparent;border:1.5px solid #16223F;padding:0;gap:0}
+html[data-theme=vellum] .modes button{font-family:var(--mono);font-size:13px} html[data-theme=vellum] .modes button[aria-current=page]{background:#16223F;color:#F6F4EE;border-color:#16223F}
+html[data-theme=vellum] .num b{font-family:var(--display);font-weight:700} html[data-theme=vellum] .num.hero{border-color:#16223F} html[data-theme=vellum] .num.hero b{color:#D23A1C}
+html[data-theme=vellum] .num small,html[data-theme=vellum] .ph h2{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+html[data-theme=vellum] .plot{border:1.5px solid #16223F;background-color:rgba(246,244,238,.9)}
+html[data-theme=vellum] .coach{font-family:var(--display);font-size:17px}
+html[data-theme=vellum] .chipbtn.on{background:#16223F;color:#F6F4EE;border-color:#16223F}
 </style>
 </head>
 <body>
@@ -375,7 +489,7 @@ html[data-theme=paper] .chipbtn.on{background:#151412;color:#FAF8F3;border-color
   <header class="top">
     <div class="brand">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#CFAE72" stroke-width="1.4"/><path d="M6 18l3-6 3 4 3-8 3 6 4-3" stroke="#CFAE72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.7</small></div>
+      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.8</small></div>
     </div>
     <nav class="modes" aria-label="측정 모드">
       <button type="button" data-mode="home" aria-current="page">홈</button>
@@ -440,7 +554,7 @@ html[data-theme=paper] .chipbtn.on{background:#151412;color:#FAF8F3;border-color
           <button type="button" class="homecard" data-go="tf"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3 0 4-6 7-6s4 4 7 4 3-3 4-3"/><path d="M3 20h18"/></svg></span><b>전문가 화면</b><span class="hd">전달함수 · 위상 · 코히어런스 · 임펄스. 오디오 인터페이스를 연결해 2채널로 측정합니다.</span><span class="hn">오디오 인터페이스 권장</span></button>
         </div>
         <button type="button" class="homecard wide" data-go="lib"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M9 12h6"/></svg></span><span class="hw"><b>내 저장함</b><span class="hd">잰 값과 그때 설정을 저장해 두고, 언제든 불러와 지금 소리와 겹쳐 봅니다.</span></span><span class="hn" id="homeLibCount">아직 비어 있음</span></button>
-        <div class="themerow" id="themeRow" role="group" aria-label="테마 고르기"><span class="label">테마</span><button type="button" class="chipbtn" data-theme="classic">클래식</button><button type="button" class="chipbtn" data-theme="brut">브루탈</button><button type="button" class="chipbtn" data-theme="neon">네온</button><button type="button" class="chipbtn" data-theme="paper">페이퍼</button></div>
+        <div class="themerow" id="themeRow" role="group" aria-label="테마 고르기"><span class="label">테마</span><button type="button" class="chipbtn" data-theme="classic">클래식</button><button type="button" class="chipbtn" data-theme="brut">브루탈</button><button type="button" class="chipbtn" data-theme="neon">네온</button><button type="button" class="chipbtn" data-theme="paper">페이퍼</button><button type="button" class="chipbtn" data-theme="draft">도면</button><button type="button" class="chipbtn" data-theme="museum">전시실</button><button type="button" class="chipbtn" data-theme="vellum">제도지</button></div>
       
       </section>
 
@@ -654,7 +768,7 @@ html[data-theme=paper] .chipbtn.on{background:#151412;color:#FAF8F3;border-color
 
 <div class="overlay" id="startOv">
   <div class="start">
-    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.7</small></h1>
+    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.8</small></h1>
     <ul>
       <li>맥 · 윈도 (Chrome · Edge · Safari), 아이폰 · 아이패드 (Safari), 안드로이드 (Chrome) 에서 동작합니다.</li>
       
@@ -2003,7 +2117,7 @@ function splReport() {
 /* ---------- 여러 마이크 · 여러 자리 (v0.6) ---------- */
 const MULTI = { ps: [], lv: [], snaps: [], n: 0, avg: null, sig: '', re: null, im: null, buf: null, items: [], spread: [] };
 const MIC_COLORS = [COL.live, COL.blue, COL.violet, COL.rose];
-const THEMES = { classic: '클래식', brut: '브루탈', neon: '네온', paper: '페이퍼' };
+const THEMES = { classic: '클래식', brut: '브루탈', neon: '네온', paper: '페이퍼', draft: '도면', museum: '전시실', vellum: '제도지' };
 function applyTheme(name) {
   if (!THEMES[name]) name = 'classic';
   S.theme = name; document.documentElement.dataset.theme = name;
