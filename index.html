@@ -273,6 +273,11 @@ footer .st{color:var(--gold)}
 .homecard.wide .hw{display:flex;flex-direction:column;gap:4px;flex:1}
 .homecard.wide .hn{margin-top:0;white-space:nowrap}
 #app[data-mode=lib] .checks,#app[data-mode=lib] .meters,#app[data-mode=lib] #genBtn,#app[data-mode=lib] #runBtn{display:none}
+
+/* ---------- v0.6: 말소리 · 여러 마이크 ---------- */
+.prog{width:100%;max-width:260px;height:8px;border-radius:999px;background:var(--line2);overflow:hidden}
+.prog.hidden{display:none} .prog>div{height:100%;width:0;background:var(--gold);transition:width .25s linear}
+#app[data-mode=sti] #genBtn{display:none}
 </style>
 </head>
 <body>
@@ -280,7 +285,7 @@ footer .st{color:var(--gold)}
   <header class="top">
     <div class="brand">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#CFAE72" stroke-width="1.4"/><path d="M6 18l3-6 3 4 3-8 3 6 4-3" stroke="#CFAE72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.5</small></div>
+      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.6</small></div>
     </div>
     <nav class="modes" aria-label="측정 모드">
       <button type="button" data-mode="home" aria-current="page">홈</button>
@@ -288,6 +293,8 @@ footer .st{color:var(--gold)}
       <button type="button" data-mode="spl">음량</button>
       <button type="button" data-mode="bal">균형</button>
       <button type="button" data-mode="rt">잔향</button>
+      <button type="button" data-mode="sti">말소리</button>
+      <button type="button" data-mode="multi">여러 마이크</button>
       <button type="button" data-mode="rta">RTA</button>
       <button type="button" data-mode="tf">전달함수</button>
       <button type="button" data-mode="ir">임펄스</button>
@@ -337,11 +344,39 @@ footer .st{color:var(--gold)}
           <button type="button" class="homecard" data-go="spl"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg></span><b>소리 크기 재기</b><span class="hd">지금 소리가 얼마나 큰지, 목표보다 큰지 작은지 신호등처럼 보여 드립니다.</span><span class="hn">마이크만 있으면 됩니다</span></button>
           <button type="button" class="homecard" data-go="bal"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12M9 20V6M14 20v-9M19 20V9"/></svg></span><b>소리 균형 맞추기</b><span class="hd">어느 음역이 크고 작은지 보고, EQ 를 어떻게 움직일지 안내합니다.</span><span class="hn">스피커로 핑크 노이즈를 틉니다</span></button>
           <button type="button" class="homecard" data-go="rt"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-7 3 14 2-9 2 5h6"/></svg></span><b>울림(잔향) 재기</b><span class="hd">손뼉 한 번으로 이 공간의 울림이 얼마나 긴지 잽니다.</span><span class="hn">조용할 때 손뼉 한 번</span></button>
+          <button type="button" class="homecard" data-go="sti"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>말소리 또렷함 재기</b><span class="hd">설교 · 안내 말소리가 이 자리에서 얼마나 또렷하게 들리는지 점수로 알려 드립니다.</span><span class="hn">스피커로 시험 신호를 18초 틉니다</span></button>
+          <button type="button" class="homecard" data-go="multi"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8 9.5l2.5 5.5M16 9.5L13.5 15M8.5 8h7"/></svg></span><b>여러 자리 한꺼번에 보기</b><span class="hd">마이크 여러 개, 또는 한 마이크를 옮겨 가며 잰 값을 겹치고 평균을 냅니다.</span><span class="hn">마이크 1개로도 됩니다</span></button>
           <button type="button" class="homecard" data-go="wizard"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>스피커 시간 맞추기</b><span class="hd">메인 스피커와 딜레이 스피커 소리가 같은 순간 도착하도록 값을 알려 드립니다.</span><span class="hn">단계별 안내</span></button>
           <button type="button" class="homecard" data-go="tf"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3 0 4-6 7-6s4 4 7 4 3-3 4-3"/><path d="M3 20h18"/></svg></span><b>전문가 화면</b><span class="hd">전달함수 · 위상 · 코히어런스 · 임펄스. 오디오 인터페이스를 연결해 2채널로 측정합니다.</span><span class="hn">오디오 인터페이스 권장</span></button>
         </div>
         <button type="button" class="homecard wide" data-go="lib"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M9 12h6"/></svg></span><span class="hw"><b>내 저장함</b><span class="hd">잰 값과 그때 설정을 저장해 두고, 언제든 불러와 지금 소리와 겹쳐 봅니다.</span></span><span class="hn" id="homeLibCount">아직 비어 있음</span></button>
       
+      </section>
+
+      <!-- 말소리 명료도 -->
+      <section data-view="sti" class="hidden" style="display:flex;flex-direction:column;gap:12px;flex:1">
+        <div class="big">
+          <div class="num hero" id="stiHero"><small>말소리 또렷함 (STI)</small><b><span id="stiBig" style="font-size:inherit;color:inherit;margin:0">—</span></b><i id="stiVerdict">0 (나쁨) ~ 1 (아주 또렷함)</i></div>
+          <div class="num" style="justify-content:center;gap:12px"><button type="button" class="btn gold" id="stiGo" style="min-height:52px;font-size:15px">측정 시작 (약 18초)</button><div class="prog hidden" id="stiProg"><div id="stiBar"></div></div><i id="stiState" role="status"></i></div>
+        </div>
+        <div class="ph"><h2>음역별 또렷함</h2><span>초록 띠(0.6 이상)에 닿으면 좋음</span></div>
+        <div class="plot" style="height:240px"><canvas id="cSti"></canvas></div>
+        <div class="tablebox"><table class="list"><thead><tr><th>음역</th><th>점수</th><th>남은 변조 (느린 · 빠른)</th><th>판정</th></tr></thead><tbody id="stiRows"></tbody></table></div>
+        <p class="note">STIPA 방식의 간이 측정입니다. 이 앱이 내보내는 시험 신호로만 재며, 귀의 마스킹 · 절대 음압 보정은 넣지 않아 인증 계측기 값과 다를 수 있습니다. 시험 신호 음량은 «설정» › 발생기 레벨로 조절합니다. 평소 말소리 크기로 맞추고 재세요.</p>
+      </section>
+
+      <!-- 여러 마이크 -->
+      <section data-view="multi" class="hidden" style="display:flex;flex-direction:column;gap:12px;flex:1">
+        <div class="tools">
+          <button type="button" class="btn gold" id="multiPink">핑크 노이즈 켜기</button>
+          <button type="button" class="btn" id="multiSnap">이 자리 담기</button>
+          <button type="button" class="btn sm" id="multiClear">담은 자리 지우기</button>
+        </div>
+        <div class="ovl" id="multiLegend" style="padding:0;border:0;background:transparent"></div>
+        <div class="plot" style="height:320px"><canvas id="cMulti"></canvas></div>
+        <div class="ph"><h2>이렇게 해 보세요</h2><span>1/3 옥타브 · 평균 기준</span></div>
+        <ul class="advice" id="multiList"></ul>
+        <p class="note">브라우저에서는 보통 입력 2개까지 함께 받습니다(오디오 인터페이스 입력 1 · 2). 더 많은 자리는 마이크를 옮기며 «이 자리 담기»로 최대 12곳까지 모을 수 있습니다.</p>
       </section>
 
       <!-- 저장함 -->
@@ -485,7 +520,7 @@ footer .st{color:var(--gold)}
       <section class="sec">
         <h3>신호 발생기</h3>
         <div class="form">
-          <label for="genType">종류</label><select id="genType"><option value="pink">핑크 노이즈</option><option value="white">화이트 노이즈</option><option value="sine">사인파</option></select>
+          <label for="genType">종류</label><select id="genType"><option value="pink">핑크 노이즈</option><option value="white">화이트 노이즈</option><option value="sine">사인파</option><option value="stipa">말소리 시험 신호</option></select>
           <label for="genFreq">주파수</label><input type="number" id="genFreq" value="1000" min="20" max="20000" step="1">
           <label for="genLevel">레벨</label><div style="display:flex;align-items:center;gap:8px"><input type="range" id="genLevel" min="-60" max="-10" step="1" value="-24" style="flex:1"><span class="mono" id="genLevelV" style="font-size:12px;min-width:56px;text-align:right">−24 dBFS</span></div>
           <label for="genOut">출력</label><select id="genOut"><option value="both">1 + 2</option><option value="l">1 만</option><option value="r">2 만</option></select>
@@ -520,7 +555,7 @@ footer .st{color:var(--gold)}
 
 <div class="overlay" id="startOv">
   <div class="start">
-    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.5</small></h1>
+    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.6</small></h1>
     <ul>
       <li>맥 · 윈도 (Chrome · Edge · Safari), 아이폰 · 아이패드 (Safari), 안드로이드 (Chrome) 에서 동작합니다.</li>
       
@@ -925,7 +960,70 @@ const DSP = (() => {
     return out;
   }
 
-  return { fft, hann, Analyzer, DelayFinder, impulse, aWeight, cWeight, HowlDetector, nearestGEQ, GEQ, parseCal, calAt, rt60, RT_BANDS, median };
+  /* ---------- 말소리 명료도 (STIPA 방식 · 간이) ----------
+     7개 옥타브 대역(125 Hz ~ 8 kHz)의 반 옥타브 소음을 대역마다 두 가지 속도로 세기 변조한 신호를 내보내고,
+     마이크로 돌아온 소리의 변조 깊이가 얼마나 남았는지(기준 신호 대비)로 STI 를 계산한다.
+     청각 마스킹 · 절대 음압 보정은 넣지 않았다(보정된 음압이 필요). 인증 측정값이 아니다. */
+  const STI_BANDS = [125, 250, 500, 1000, 2000, 4000, 8000];
+  const STI_FM = [[1.6, 8], [1, 5], [0.625, 3.15], [2, 10], [1.25, 6.25], [0.8, 4], [2.5, 12.5]];
+  const STI_LEVEL = [2.9, 2.9, -0.8, -6.8, -12.8, -18.8, -24.8];          // 말소리 스펙트럼(대역별 상대 dB)
+  const STI_ALPHA = [0.085, 0.127, 0.230, 0.233, 0.309, 0.224, 0.173];
+  const STI_BETA = [0.085, 0.078, 0.065, 0.011, 0.047, 0.095];
+  const STI_SEC = 40;                                                      // 신호 한 바퀴 길이(모든 변조가 정수 번 들어감)
+  function stipaSignal(fs, rnd) {
+    rnd = rnd || Math.random;
+    const L = Math.round(fs * STI_SEC), out = new Float32Array(L), N = 1 << 18;
+    const re = new Float64Array(N), im = new Float64Array(N);
+    for (let b = 0; b < 7; b++) {
+      re.fill(0); im.fill(0);
+      const fc = STI_BANDS[b], k0 = Math.ceil(fc / Math.pow(2, 0.25) * N / fs), k1 = Math.floor(fc * Math.pow(2, 0.25) * N / fs);
+      for (let k = k0; k <= k1; k++) { const ph = 2 * Math.PI * rnd(); re[k] = Math.cos(ph); im[k] = Math.sin(ph); re[N - k] = re[k]; im[N - k] = -im[k]; }
+      fft(re, im, true);
+      let e = 0; for (let i = 0; i < N; i++) e += re[i] * re[i];
+      const g = Math.pow(10, STI_LEVEL[b] / 20) / Math.sqrt(e / N), w1 = 2 * Math.PI * STI_FM[b][0] / fs, w2 = 2 * Math.PI * STI_FM[b][1] / fs;
+      for (let i = 0; i < L; i++) {
+        const v = 0.5 * (1 + 0.55 * (Math.sin(w1 * i) - Math.sin(w2 * i)));
+        out[i] += g * Math.sqrt(v > 0 ? v : 0) * re[i & (N - 1)];
+      }
+    }
+    let pk = 0; for (let i = 0; i < L; i++) { const a = Math.abs(out[i]); if (a > pk) pk = a; }
+    const sc = 0.9 / pk; let e = 0; for (let i = 0; i < L; i++) { out[i] *= sc; e += out[i] * out[i]; }
+    return { data: out, rms: Math.sqrt(e / L) };
+  }
+  // 대역별 세기 포락선(짧은 FFT 프레임) → 변조 깊이
+  function stipaDepths(x, fs) {
+    const N = 2048, hop = 256, w = hann(N), F = Math.floor((x.length - N) / hop) + 1;
+    const env = STI_BANDS.map(() => new Float64Array(F)), re = new Float64Array(N), im = new Float64Array(N);
+    const lo = STI_BANDS.map(fc => Math.max(1, Math.round(fc / Math.SQRT2 * N / fs))), hi = STI_BANDS.map(fc => Math.min(N / 2 - 1, Math.round(fc * Math.SQRT2 * N / fs)));
+    for (let f = 0; f < F; f++) {
+      const o = f * hop; for (let i = 0; i < N; i++) { re[i] = x[o + i] * w[i]; im[i] = 0; }
+      fft(re, im, false);
+      for (let b = 0; b < 7; b++) { let p = 0; for (let k = lo[b]; k <= hi[b]; k++) p += re[k] * re[k] + im[k] * im[k]; env[b][f] = p; }
+    }
+    const wf = new Float64Array(F); for (let f = 0; f < F; f++) wf[f] = 0.5 - 0.5 * Math.cos(2 * Math.PI * (f + 0.5) / F);
+    return STI_BANDS.map((fc, b) => {
+      let s0 = 0; for (let f = 0; f < F; f++) s0 += wf[f] * env[b][f];
+      const m = STI_FM[b].map(fm => { const om = 2 * Math.PI * fm * hop / fs; let c = 0, s = 0; for (let f = 0; f < F; f++) { const v = wf[f] * env[b][f]; c += v * Math.cos(om * f); s += v * Math.sin(om * f); } return s0 > 0 ? 2 * Math.sqrt(c * c + s * s) / s0 : 0; });
+      return { fc, m, power: s0 };
+    });
+  }
+  function stipaAnalyze(meas, ref, fs) {
+    const dm = stipaDepths(meas, fs), dr = stipaDepths(ref, fs);
+    const refOk = dr.every(b => b.m[0] > 0.3 && b.m[1] > 0.3);
+    const bands = dm.map((b, i) => {
+      const ti = b.m.map((m, j) => {
+        const r = Math.min(0.9999, Math.max(1e-4, m / (dr[i].m[j] || 0.55)));
+        const snr = Math.max(-15, Math.min(15, 10 * Math.log10(r / (1 - r))));
+        return (snr + 15) / 30;
+      });
+      return { fc: b.fc, m: b.m.map((m, j) => Math.min(1, m / (dr[i].m[j] || 0.55))), mti: (ti[0] + ti[1]) / 2 };
+    });
+    let sti = 0; for (let i = 0; i < 7; i++) sti += STI_ALPHA[i] * bands[i].mti;
+    for (let i = 0; i < 6; i++) sti -= STI_BETA[i] * Math.sqrt(bands[i].mti * bands[i + 1].mti);
+    return { sti: Math.max(0, Math.min(1, sti)), bands, refOk };
+  }
+
+  return { fft, hann, Analyzer, DelayFinder, impulse, aWeight, cWeight, HowlDetector, nearestGEQ, GEQ, parseCal, calAt, rt60, RT_BANDS, median, stipaSignal, stipaAnalyze, STI_BANDS, STI_SEC };
 })();
 if (typeof module !== 'undefined') module.exports = DSP;
 
@@ -1020,6 +1118,7 @@ function onBlock(e) {
     if (AE.mono) onMonoInput();
     renderChecks();
   }
+  if (STI.state === 'cap') { const mi = srcIdx(S.measSrc); if (mi >= 0) stiFeed(c[mi], c[NCH]); }
   if (RT.state === 'armed' || RT.state === 'cap') { const mi = srcIdx(S.measSrc); if (mi >= 0) rtFeed(c[mi]); }
 }
 
@@ -1174,7 +1273,10 @@ function startGenSource() {
   if (S.gen.type === 'sine') { src = AE.ctx.createOscillator(); src.frequency.value = S.gen.freq; G.scale = Math.SQRT2; }
   else {
     src = AE.ctx.createBufferSource();
-    if (S.gen.type === 'pink') src.buffer = AE.pink || (AE.pink = makeNoise('pink'));
+    if (S.gen.type === 'stipa') {
+      if (!AE.stipa) { const sg = DSP.stipaSignal(AE.ctx.sampleRate), b = AE.ctx.createBuffer(1, sg.data.length, AE.ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = sg.data[i] / sg.rms; AE.stipa = b; }
+      src.buffer = AE.stipa;
+    } else if (S.gen.type === 'pink') src.buffer = AE.pink || (AE.pink = makeNoise('pink'));
     else src.buffer = AE.white || (AE.white = makeNoise('white'));
     src.loop = true; G.scale = 1;
   }
@@ -1196,7 +1298,7 @@ function updateGenButton() {
   $('genLabel').textContent = S.genOn ? names[S.gen.type] + ' · ' + minus(S.gen.level) + ' dBFS' : '발생기';
   $('genBtn').classList.toggle('on', S.genOn);
   $('genBtn').setAttribute('aria-pressed', String(S.genOn));
-  const bp = $('balPink'), po = S.genOn && S.gen.type === 'pink'; bp.textContent = po ? '핑크 노이즈 끄기' : '핑크 노이즈 켜기'; bp.classList.toggle('on', po);
+  const bp = $('balPink'), po = S.genOn && S.gen.type === 'pink'; bp.textContent = po ? '핑크 노이즈 끄기' : '핑크 노이즈 켜기'; bp.classList.toggle('on', po); const mp = $('multiPink'); mp.textContent = bp.textContent; mp.classList.toggle('on', po);
   $('genLevelV').textContent = minus(S.gen.level) + ' dBFS';
 }
 
@@ -1393,6 +1495,8 @@ function buildPlots() {
   P.spl = new Plot('cSpl', { kind: 'time', xmin: -300, xmax: 0, xstep: 60, ymin: 30, ymax: 120, ystep: 10, cursor: false, xfmt: (t) => t === 0 ? '지금' : minus(t / 60) + '분' });
   P.ring = new Plot('cRing', { ymin: -110, ymax: 0, ystep: 10, yfmt: dbf });
   P.bal = new Plot('cBal', { ymin: -15, ymax: 15, ystep: 5, yfmt: (v) => (v > 0 ? '+' : '') + minus(v), cursor: false });
+  P.multi = new Plot('cMulti', { ymin: -100, ymax: 0, ystep: 10, yfmt: dbf, cursor: false });
+  P.sti = new Plot('cSti', { xmin: 88, xmax: 11314, ymin: 0, ymax: 1, ystep: 0.2, yfmt: (v) => v.toFixed(1), cursor: false });
   P.rt = new Plot('cRt', { xmin: 88, xmax: 5657, ymin: 0, ymax: 3, ystep: 0.5, yfmt: (v) => v + '초', cursor: false });
 }
 
@@ -1761,10 +1865,129 @@ function splReport() {
   window.print();
 }
 
+/* ---------- 여러 마이크 · 여러 자리 (v0.6) ---------- */
+const MULTI = { ps: [], lv: [], snaps: [], n: 0, avg: null, sig: '', re: null, im: null, buf: null, items: [], spread: [] };
+const MIC_COLORS = [COL.live, COL.blue, COL.violet, COL.rose];
+function multiBands(ps) {
+  const N = 16384, w = DSP.hann(N); let sw2 = 0; for (let i = 0; i < N; i++) sw2 += w[i] * w[i];
+  const off = S.calOffset == null ? 0 : S.calOffset, h = Math.pow(2, 1 / 6), out = new Float64Array(THIRD.length);
+  for (let i = 0; i < THIRD.length; i++) {
+    const f = THIRD[i], k0 = Math.max(1, Math.ceil(f / h * N / FS)), k1 = Math.min(N / 2 - 1, Math.floor(f * h * N / FS));
+    if (k1 < k0) { out[i] = NaN; continue; }
+    let p = 0; for (let k = k0; k <= k1; k++) p += ps[k];
+    out[i] = 10 * Math.log10(p * 2 / (N * sw2) + 1e-20) + 3.01 + off - micCorr(f);
+  }
+  return out;
+}
+function multiUpdate() {
+  const N = 16384; if (AE.filled < N) return;
+  if (!MULTI.re) { MULTI.re = new Float64Array(N); MULTI.im = new Float64Array(N); MULTI.buf = new Float32Array(N); }
+  const n = Math.max(1, AE.mono ? 1 : (AE.nch || 1)), w = DSP.hann(N), re = MULTI.re, im = MULTI.im;
+  if (MULTI.n !== n) { MULTI.ps = []; MULTI.n = n; }
+  for (let j = 0; j < n; j++) {
+    readRing('in' + (j + 1), 0, N, MULTI.buf);
+    for (let i = 0; i < N; i++) { re[i] = MULTI.buf[i] * w[i]; im[i] = 0; }
+    DSP.fft(re, im, false);
+    let ps = MULTI.ps[j]; const first = !ps; if (first) ps = MULTI.ps[j] = new Float64Array(N / 2);
+    for (let k = 0; k < N / 2; k++) { const p = re[k] * re[k] + im[k] * im[k]; ps[k] = first ? p : ps[k] * 0.85 + p * 0.15; }
+  }
+}
+function renderMulti() {
+  if (S.running) multiUpdate();
+  const live = MULTI.ps.map(multiBands), all = MULTI.snaps.length ? MULTI.snaps.map(s => s.vals) : live;
+  P.multi.frame();
+  if (!live.length) return;
+  // 평균(세기 평균)과 자리별 차이
+  const avg = new Float64Array(THIRD.length), spread = new Float64Array(THIRD.length);
+  for (let i = 0; i < THIRD.length; i++) { let p = 0, lo = Infinity, hi = -Infinity; for (const v of all) { p += Math.pow(10, v[i] / 10); if (v[i] < lo) lo = v[i]; if (v[i] > hi) hi = v[i]; } avg[i] = 10 * Math.log10(p / all.length + 1e-20); spread[i] = hi - lo; }
+  MULTI.avg = avg;
+  let top = -Infinity; for (const v of [...live, ...all]) for (let i = 0; i < v.length; i++) if (THIRD[i] >= 40 && v[i] > top) top = v[i];
+  if (isFinite(top)) { P.multi.o.ymax = Math.ceil(top / 10) * 10 + 10; P.multi.o.ymin = P.multi.o.ymax - 70; P.multi.frame(); }
+  for (const t of visTraces('rta')) if (t.n === 3) P.multi.line(t.centers, t.vals, { color: t.color, width: 1.4, alpha: 0.8 });
+  MULTI.snaps.forEach((s, j) => P.multi.line(THIRD, s.vals, { color: TRACE_COLORS[j % TRACE_COLORS.length], width: 1.3, alpha: 0.9 }));
+  live.forEach((v, j) => P.multi.line(THIRD, v, { color: MIC_COLORS[j], width: 1.6 }));
+  if (all.length > 1) P.multi.line(THIRD, avg, { color: COL.gold, width: 3 });
+  // 조언 (평균 기준)
+  const idx = []; for (let i = 0; i < THIRD.length; i++) if (THIRD[i] >= 100 && THIRD[i] <= 10000 && isFinite(avg[i])) idx.push(i);
+  const med = DSP.median(idx.map(i => avg[i])), quiet = top < (S.calOffset == null ? -75 : 35);
+  MULTI.items = quiet ? [] : idx.map(i => ({ f: THIRD[i], d: avg[i] - med })).filter(o => Math.abs(o.d) >= 4).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
+  MULTI.spread = quiet || all.length < 2 ? [] : idx.map(i => ({ f: THIRD[i], d: spread[i] })).filter(o => o.d >= 8).sort((a, b) => b.d - a.d).slice(0, 3);
+  const lv = live.map(v => { let p = 0; for (let i = 0; i < v.length; i++) if (isFinite(v[i])) p += Math.pow(10, v[i] / 10); return 10 * Math.log10(p + 1e-20); });
+  const sig = [live.length, MULTI.snaps.length, quiet, lv.map(x => Math.round(x)).join(','), MULTI.items.map(o => o.f + ':' + Math.round(o.d)).join(','), MULTI.spread.map(o => o.f + ':' + Math.round(o.d)).join(',')].join('|');
+  if (sig === MULTI.sig) return; MULTI.sig = sig;
+  const lg = $('multiLegend'); lg.textContent = '';
+  const chipEl = (color, text, onx) => { const b = document.createElement(onx ? 'button' : 'span'); b.className = 'ovchip'; if (onx) { b.type = 'button'; b.onclick = onx; } const sw = document.createElement('span'); sw.className = 'sw'; sw.style.borderColor = color; b.append(sw, document.createTextNode(text)); lg.appendChild(b); };
+  live.forEach((v, j) => chipEl(MIC_COLORS[j], (live.length > 1 ? '마이크 ' + (j + 1) : '지금 마이크') + ' · ' + minus(lv[j].toFixed(0)) + ' dB'));
+  MULTI.snaps.forEach((s, j) => chipEl(TRACE_COLORS[j % TRACE_COLORS.length], s.name + '  ×', () => { MULTI.snaps.splice(j, 1); MULTI.sig = ''; if (!S.running) render(); }));
+  if (all.length > 1) chipEl(COL.gold, (MULTI.snaps.length ? '담은 자리 ' : '마이크 ') + all.length + '개 평균');
+  const ul = $('multiList'); ul.textContent = '';
+  const add = (t, cls) => { const li = document.createElement('li'); li.className = cls || ''; li.textContent = t; ul.appendChild(li); };
+  if (quiet) { add('소리가 너무 작습니다. 핑크 노이즈를 켜고 스피커 볼륨을 대화 소리보다 조금 크게 올려 주세요.'); return; }
+  if (all.length < 2) add(live.length > 1 ? '' : '입력이 1개입니다. 마이크를 객석 여러 곳으로 옮기며 «이 자리 담기»를 누르면 자리들의 평균을 볼 수 있습니다. 오디오 인터페이스에 마이크를 여러 개 꽂으면 한 번에 보입니다.');
+  if (!MULTI.items.length) add((all.length > 1 ? '평균이 ' : '') + '100 Hz ~ 10 kHz 에서 ±4 dB 안에 있습니다. 고르게 잘 맞습니다.', 'ok');
+  for (const o of MULTI.items) { const lab = geqLabel(DSP.nearestGEQ(o.f).band), a = Math.abs(o.d).toFixed(0); add(o.d > 0 ? lab + ' Hz 대역이 ' + (all.length > 1 ? '평균 ' : '') + a + ' dB 큽니다 → GEQ ' + lab + ' 칸을 ' + Math.min(6, Math.max(2, Math.round(o.d - 2))) + ' dB 정도 내려 보세요.' : lab + ' Hz 대역이 ' + a + ' dB 작습니다 → 올리기보다 큰 대역을 먼저 내리세요.', o.d > 0 ? 'hi' : 'lo'); }
+  for (const o of MULTI.spread) add(geqLabel(DSP.nearestGEQ(o.f).band) + ' Hz 대역은 자리마다 ' + o.d.toFixed(0) + ' dB 차이가 납니다 → EQ 로는 못 고칩니다. 스피커 방향 · 위치나 공간 문제입니다.', 'warn');
+}
+function multiSnap() {
+  if (!MULTI.ps.length) { setStatus('아직 측정값이 없습니다'); return; }
+  const live = MULTI.ps.map(multiBands);
+  live.forEach((v, j) => { if (MULTI.snaps.length < 12) MULTI.snaps.push({ name: '자리 ' + (MULTI.snaps.length + 1) + (live.length > 1 ? ' (마이크 ' + (j + 1) + ')' : ''), vals: v }); });
+  MULTI.sig = ''; setStatus('이 자리를 담았습니다 (' + MULTI.snaps.length + '개) — 마이크를 옮겨 다시 담으세요'); if (!S.running) render();
+}
+
+/* ---------- 말소리 명료도 (STIPA 방식 · 간이) ---------- */
+const STI = { state: 'idle', meas: null, ref: null, pos: 0, skip: 0, res: null, prev: null, t0: 0 };
+function stiStart() {
+  if (STI.state === 'cap' || STI.state === 'prep') { stiAbort(); return; }
+  STI.state = 'prep'; STI.res = null; renderSTI();
+  setTimeout(() => {
+    try {
+      STI.prev = { on: S.genOn, type: S.gen.type };
+      S.gen.type = 'stipa'; $('genType').value = 'stipa'; setGen(true);
+      const L = Math.round(FS * 16); STI.meas = new Float32Array(L); STI.ref = new Float32Array(L); STI.pos = 0; STI.skip = Math.round(FS * 1.5); STI.state = 'cap'; STI.t0 = performance.now();
+    } catch (e) { STI.state = 'idle'; setStatus('시험 신호를 만들지 못했습니다: ' + e.message); }
+    renderSTI();
+  }, 60);
+}
+function stiRestore() { if (!STI.prev) return; S.gen.type = STI.prev.type; $('genType').value = STI.prev.type; setGen(false); STI.prev = null; saveSettings(); }
+function stiAbort() { STI.state = 'idle'; stiRestore(); renderSTI(); }
+function stiFeed(m, g) {
+  let i = 0; const n = m.length;
+  if (STI.skip > 0) { const k = Math.min(STI.skip, n); STI.skip -= k; i = k; }
+  const L = STI.meas.length;
+  for (; i < n && STI.pos < L; i++, STI.pos++) { STI.meas[STI.pos] = m[i]; STI.ref[STI.pos] = g[i]; }
+  if (STI.pos >= L) { STI.state = 'calc'; setTimeout(() => { STI.res = DSP.stipaAnalyze(STI.meas, STI.ref, FS); STI.res.at = Date.now(); STI.state = 'done'; stiRestore(); renderSTI(); updateCoach(); }, 30); }
+}
+const stiGrade = (v) => v >= 0.75 ? '매우 좋음 — 말이 아주 또렷하게 들립니다' : v >= 0.6 ? '좋음 — 설교 · 안내 방송에 알맞습니다' : v >= 0.45 ? '보통 — 집중하면 알아듣습니다. 조금 더 다듬어 보세요' : v >= 0.3 ? '미흡 — 말이 자주 뭉개집니다' : '나쁨 — 말을 알아듣기 어렵습니다';
+function renderSTI() {
+  const st = STI.state, r = STI.res;
+  $('stiGo').textContent = st === 'cap' || st === 'prep' ? '취소' : r ? '다시 측정' : '측정 시작 (약 18초)';
+  $('stiGo').disabled = st === 'calc';
+  const pct = st === 'cap' ? Math.min(100, Math.round(STI.pos / STI.meas.length * 100)) : st === 'calc' ? 100 : 0;
+  $('stiBar').style.width = pct + '%'; $('stiProg').classList.toggle('hidden', !(st === 'cap' || st === 'calc' || st === 'prep'));
+  $('stiState').textContent = { idle: r ? '' : '스피커로 시험 신호(쉬— 하는 소리)가 16초 동안 나옵니다. 듣는 자리에 마이크를 두고 조용히 기다려 주세요.', prep: '시험 신호를 준비하는 중…', cap: '듣는 중… 움직이거나 말하지 말고 기다려 주세요.', calc: '계산 중…', done: '' }[st];
+  const bad = r && !r.refOk;
+  $('stiBig').textContent = r && !bad ? r.sti.toFixed(2) : '—';
+  $('stiVerdict').textContent = bad ? '시험 신호를 받지 못했습니다. 다시 측정해 주세요.' : r ? stiGrade(r.sti) : '0 (나쁨) ~ 1 (아주 또렷함)';
+  $('stiHero').className = 'num hero' + (r && !bad ? (r.sti >= 0.6 ? '' : r.sti >= 0.45 ? ' near' : ' over') : '');
+  P.sti.frame(); P.sti.zone(0.6, 1, COL.live, 0.08);
+  const tb = $('stiRows'); tb.textContent = '';
+  if (!r || bad) return;
+  P.sti.bars(r.bands.map(b => b.fc), r.bands.map(b => b.mti), 2.4, COL.gold, 0.85);
+  for (const b of r.bands) { const tr = document.createElement('tr'); for (const t of [geqLabel(b.fc) + ' Hz', b.mti.toFixed(2), b.m[0].toFixed(2) + ' · ' + b.m[1].toFixed(2), b.mti >= 0.6 ? '좋음' : b.mti >= 0.45 ? '보통' : '낮음']) { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); } tb.appendChild(tr); }
+}
+function stiAdvice() {
+  const r = STI.res; if (!r || !r.refOk) return '';
+  const low = r.bands.filter(b => b.mti < 0.45).map(b => b.fc);
+  if (r.sti >= 0.6) return '말소리가 또렷합니다(STI ' + r.sti.toFixed(2) + '). 다른 자리(뒤쪽 · 구석)에서도 재 보세요.';
+  if (low.length && low.every(f => f <= 500)) return 'STI ' + r.sti.toFixed(2) + ' — 낮은 음역이 뭉개집니다. 저음(250 Hz 아래)을 줄이고, 울림이 긴 공간이면 음량을 낮춰 보세요.';
+  return 'STI ' + r.sti.toFixed(2) + ' — 울림이나 주변 소음이 말을 가립니다. 스피커를 듣는 사람 쪽으로 향하게 하고, 음량을 주변 소음보다 충분히 크게 하세요.';
+}
+
 /* ---------- 저장함 (v0.5): 측정값 + 그때 설정을 함께 저장 · 불러오기 · 겹쳐 보기 ---------- */
-const LIB_TYPES = { ring: '하울링', spl: '음량', bal: '균형', rt: '잔향', rta: 'RTA', tf: '전달함수' };
+const LIB_TYPES = { ring: '하울링', spl: '음량', bal: '균형', rt: '잔향', sti: '말소리', rta: 'RTA', tf: '전달함수' };
 const LIB = { filter: 'all', space: '', sig: '', armDel: null };
-const libType = () => S.mode === 'ir' ? 'tf' : (LIB_TYPES[S.mode] ? S.mode : null);
+const libType = () => S.mode === 'ir' ? 'tf' : S.mode === 'multi' ? 'rta' : (LIB_TYPES[S.mode] ? S.mode : null);
 const stamp = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function snapSettings() {
   return { dev: (AE.track && AE.track.label) || '', fs: FS, refSrc: S.refSrc, measSrc: S.measSrc, res: S.res, avg: S.avg, smooth: S.smooth, rtaBand: S.rtaBand,
@@ -1776,14 +1999,21 @@ function libSummary(t) {
   if (t.type === 'spl') return '평균 ' + minus(t.leq.toFixed(1)) + ' · 최대 ' + minus(t.max.toFixed(1)) + ' ' + t.unit;
   if (t.type === 'bal') return t.items.length ? t.items.map(o => geqLabel(DSP.nearestGEQ(o.f).band) + ' ' + fmtDb(o.d, 0) + ' dB').join(' · ') : '고르게 맞음 (±4 dB 안)';
   if (t.type === 'rt') return t.mid ? '울림 ' + t.mid.toFixed(2) + '초' : '울림 시간 계산 안 됨';
-  if (t.type === 'rta') return '1/' + t.n + ' 옥타브';
+  if (t.type === 'sti') return 'STI ' + t.sti.toFixed(2);
+  if (t.type === 'rta') return (t.multi ? t.multi + '곳 평균 · ' : '') + '1/' + t.n + ' 옥타브';
   return '딜레이 ' + minus(t.delayMs) + ' ms';
 }
 function saveToLib() {
   const type = libType(); if (!type) return;
   const base = { id: Date.now() + '' + Math.floor(Math.random() * 1000), type, at: Date.now(), space: S.space || '', color: nextColor(type), on: type === 'tf' || type === 'rta' || type === 'bal' };
   let t = null;
-  if (type === 'tf' || type === 'rta') { t = captureTrace(); if (!t) return; }
+  if (S.mode === 'multi') {
+    if (!MULTI.avg) { setStatus('저장할 측정값이 없습니다'); return; }
+    t = Object.assign(base, { n: 3, centers: Array.from(THIRD), vals: r2(MULTI.avg), multi: MULTI.snaps.length || MULTI.n, on: true }); traces.push(t);
+  } else if (type === 'sti') {
+    if (!STI.res || !STI.res.refOk) { setStatus('먼저 말소리 명료도를 한 번 재 주세요'); return; }
+    t = Object.assign(base, { sti: +STI.res.sti.toFixed(3), bands: STI.res.bands.map(b => ({ fc: b.fc, mti: +b.mti.toFixed(3) })), on: false });
+  } else if (type === 'tf' || type === 'rta') { t = captureTrace(); if (!t) return; }
   else if (type === 'bal') {
     if (!BAL.valid || !BAL.last) { setStatus('저장할 측정값이 없습니다 — 소리가 너무 작습니다'); return; }
     t = Object.assign(base, { centers: Array.from(BAL.last.c), dev: r2(BAL.last.dev), items: BAL.items.map(o => ({ f: o.f, d: Math.round(o.d * 10) / 10 })), pink: S.genOn && S.gen.type === 'pink' });
@@ -1800,8 +2030,8 @@ function saveToLib() {
     t = Object.assign(base, { list: HOWL.session.map(x => ({ f: Math.round(x.f * 10) / 10, geq: x.geq, cut: x.cut, q: x.q })) });
   }
   t.space = S.space || ''; t.set = snapSettings();
-  if (type !== 'tf' && type !== 'rta') { t.name = (S.space ? S.space + ' ' : '') + LIB_TYPES[type] + ' ' + stamp(t.at); traces.push(t); }
-  else t.name = (S.space ? S.space + ' ' : '') + LIB_TYPES[type] + ' ' + stamp(t.at);
+  t.name = (S.space ? S.space + ' ' : '') + (S.mode === 'multi' ? '여러 자리 평균' : LIB_TYPES[type]) + ' ' + stamp(t.at);
+  if (type !== 'tf' && type !== 'rta') traces.push(t);
   if (!saveTraces()) { setStatus('기기 저장 공간이 부족합니다 — 저장함에서 오래된 기록을 지워 주세요'); return; }
   LIB.sig = ''; renderTraces(); renderOvl(); updateSaveBtn(true);
   setStatus('저장함에 "' + t.name + '" 저장');
@@ -1832,6 +2062,7 @@ function libDetail(t) {
   if (t.type === 'spl') rows.push(['평균 (Leq)', minus(t.leq.toFixed(1)) + ' ' + t.unit], ['최대', minus(t.max.toFixed(1))], ['L10 · L90', minus(t.l10.toFixed(1)) + ' · ' + minus(t.l90.toFixed(1))], ['잰 시간', Math.floor(t.dur / 60) + '분 ' + (t.dur % 60) + '초'], ['가중 · 시간', t.w + ' · ' + (t.tw === 'F' ? 'Fast' : 'Slow')]);
   if (t.type === 'bal') { rows.push(['핑크 노이즈', t.pink ? '켜고 잼' : '끄고 잼 (참고용)']); for (const o of t.items) rows.push([geqLabel(DSP.nearestGEQ(o.f).band) + ' Hz 대역', fmtDb(o.d, 0) + ' dB']); }
   if (t.type === 'rt') for (const b of t.res) rows.push([geqLabel(b.fc) + ' Hz', b.t20 == null ? '— (소리 여유 ' + b.range + ' dB)' : b.t20.toFixed(2) + ' 초']);
+  if (t.type === 'sti') { rows.push(['STI', t.sti.toFixed(2) + ' — ' + stiGrade(t.sti).split(' — ')[0]]); for (const b of t.bands) rows.push([geqLabel(b.fc) + ' Hz', b.mti.toFixed(2)]); }
   if (t.type === 'rta') rows.push(['해상도', '1/' + t.n + ' 옥타브']);
   if (t.type === 'tf') rows.push(['딜레이', minus(t.delayMs) + ' ms']);
   if (s) {
@@ -1895,8 +2126,8 @@ function renderOvl() {
   for (const t of vis) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'ovchip'; b.setAttribute('aria-label', t.name + ' 겹쳐 보기 끄기');
     const sw = document.createElement('span'); sw.className = 'sw'; sw.style.borderColor = t.color;
-    b.append(sw, document.createTextNode(t.name + (t.type === 'spl' || t.type === 'rt' || t.type === 'ring' ? ' (' + libSummary(t) + ')' : '') + '  ×'));
-    b.onclick = () => { t.on = false; saveTraces(); renderOvl(); renderTraces(); if (S.mode === 'rt') renderRT(); else if (!S.running) render(); };
+    b.append(sw, document.createTextNode(t.name + (t.type === 'spl' || t.type === 'rt' || t.type === 'ring' || t.type === 'sti' ? ' (' + libSummary(t) + ')' : '') + '  ×'));
+    b.onclick = () => { t.on = false; saveTraces(); renderOvl(); renderTraces(); MULTI.sig = ''; if (S.mode === 'rt') renderRT(); else if (!S.running) render(); };
     bar.appendChild(b);
   }
 }
@@ -1915,6 +2146,8 @@ function drawOverlays(kind) {
 function updateCoach() {
   let t = '', tone = 'info'; const m = S.mode;
   if (m === 'home') t = '하고 싶은 일을 고르세요. 소리는 이 기기 안에서만 분석하고, 저장하거나 보내지 않습니다.';
+  else if (m === 'multi') { t = MULTI.snaps.length ? '자리 ' + MULTI.snaps.length + '곳을 담았습니다. 굵은 금색 선이 평균입니다 — EQ 는 평균을 보고 맞추세요.' : (MULTI.n > 1 ? '마이크 ' + MULTI.n + '개가 함께 보입니다. 굵은 금색 선이 평균입니다 — EQ 는 평균을 보고 맞추세요.' : '핑크 노이즈를 켜고, 마이크를 객석 여러 곳으로 옮기며 «이 자리 담기»를 눌러 보세요.'); }
+  else if (m === 'sti') { const a = stiAdvice(); if (a) { t = a; tone = STI.res.sti >= 0.6 ? 'ok' : STI.res.sti >= 0.45 ? 'warn' : 'bad'; } else t = '말이 얼마나 또렷하게 들리는지 0 ~ 1 점수로 잽니다. 마이크를 듣는 자리에 두고 «측정 시작»을 누르세요.'; }
   else if (m === 'lib') t = traces.length ? '«화면에서 보기»를 누르면 그 기록이 측정 화면에 겹쳐 보입니다. «설정 불러오기»는 그때 설정으로 되돌립니다.' : '아직 비어 있습니다. 측정 화면에서 «저장함에 저장»을 눌러 보세요.';
   else if (m === 'ring') {
     const top = lastCands.find(c => c.conf >= 0.7);
@@ -2020,6 +2253,8 @@ function render(now, cands) {
   else if (S.mode === 'spl') renderSPL(now);
   else if (S.mode === 'ring') { if (cands) lastCands = cands; renderRing(lastCands); }
   else if (S.mode === 'bal') renderBal();
+  else if (S.mode === 'multi') renderMulti();
+  else if (S.mode === 'sti') { if (STI.state === 'cap') renderSTI(); }
   lastRender = now;
 }
 
@@ -2223,10 +2458,13 @@ function renderWizResult() {
 /* ---------------- 화면 전환 · 입력 ---------------- */
 function setMode(m) {
   S.mode = m; saveSettings();
-  const app = $('app'); app.dataset.mode = m; app.classList.toggle('easy', ['home', 'lib', 'ring', 'spl', 'bal', 'rt'].includes(m)); app.classList.remove('show-side');
+  const app = $('app'); app.dataset.mode = m; app.classList.toggle('easy', ['home', 'lib', 'ring', 'spl', 'bal', 'rt', 'sti', 'multi'].includes(m)); app.classList.remove('show-side');
   $('sideBtn').classList.remove('on'); $('sideBtn').setAttribute('aria-pressed', 'false');
   if (m !== 'rt' && RT.state === 'armed') RT.state = 'idle';
   if (m === 'rt') requestAnimationFrame(renderRT);
+  if (m !== 'sti' && (STI.state === 'cap' || STI.state === 'prep')) stiAbort();
+  if (m === 'sti') requestAnimationFrame(renderSTI);
+  if (m === 'multi') MULTI.sig = '';
   if (m === 'ring') renderCards();
   if (m === 'lib' || m === 'home') { LIB.armDel = null; renderLib(); }
   updateSaveBtn(); renderOvl();
@@ -2253,6 +2491,10 @@ function bindUI() {
   };
   $('capBtn').onclick = () => saveToLib();
   $('saveBtn').onclick = saveToLib;
+  $('stiGo').onclick = stiStart;
+  $('multiSnap').onclick = multiSnap;
+  $('multiClear').onclick = () => { MULTI.snaps = []; MULTI.sig = ''; setStatus('담은 자리를 지웠습니다'); if (!S.running) render(); };
+  $('multiPink').onclick = () => $('balPink').click();
   $('libSpace').onchange = (e) => { LIB.space = e.target.value; renderLib(); };
   $('avgShow').checked = S.avgShow; $('avgShow').onchange = (e) => { S.avgShow = e.target.checked; saveSettings(); };
   const sel = (id, key, cb, num) => { const el = $(id); el.value = String(S[key]); el.onchange = () => { S[key] = num ? +el.value : el.value; saveSettings(); cb && cb(); }; };
