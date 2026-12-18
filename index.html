@@ -482,6 +482,49 @@ html[data-theme=vellum] .num small,html[data-theme=vellum] .ph h2{font-family:va
 html[data-theme=vellum] .plot{border:1.5px solid #16223F;background-color:rgba(246,244,238,.9)}
 html[data-theme=vellum] .coach{font-family:var(--display);font-size:17px}
 html[data-theme=vellum] .chipbtn.on{background:#16223F;color:#F6F4EE;border-color:#16223F}
+
+/* ---------- v0.9: G · 설계도 — 도면(감청 제도판) + 제도지(표 칸 · 큰 번호 · 명조 · 주홍 점) ---------- */
+html[data-theme=plan]{
+  --bg:#081019; --panel:#0B1622; --panel2:#0F1D2C; --raise:#152638; --line:#1B3044; --line2:#5B7F9C;
+  --text:#EEF3F7; --text2:#A3B9CA; --text3:#8099AD; --text-soft:#CBD9E4;
+  --gold:#E2C48A; --gold-ink:#0B1622; --gold-soft:#17222B; --gold-line:#8C7648; --gold-hover:#EDD4A3;
+  --live:#7FE0FF; --amber:#FF6A3D; --blue:#8FA8FF; --violet:#C7A6FF; --rose:#FF8A8A;
+  --ok-bg:#0A2330; --ok-line:#2B6F88; --warn-bg:#2A160C; --warn-line:#9A4526; --bad-bg:#2C1114; --bad-line:#8A3A3A; --lo-line:#3C4F96;
+  --overlay:rgba(8,16,25,.97); --grid:#122434; --grid2:#274560; --cursor:rgba(255,106,61,.9); --mk:#E2C48A; --rule:#C9D6E0;
+  --display:'Noto Serif KR',serif;
+}
+html[data-theme=plan] body{background-image:linear-gradient(rgba(120,170,210,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,210,.08) 1px,transparent 1px),linear-gradient(rgba(120,170,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,210,.035) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+html[data-theme=plan] #app,html[data-theme=plan] main{background:transparent}
+html[data-theme=plan] *{border-radius:0 !important}
+html[data-theme=plan] .plot,html[data-theme=plan] .num,html[data-theme=plan] .libitem{
+  background-image:linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk)),linear-gradient(var(--mk),var(--mk));
+  background-repeat:no-repeat;background-size:14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px;
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
+html[data-theme=plan] .hometitle{font-size:clamp(36px,5.5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+html[data-theme=plan] .hometitle::before{content:"DWG No. RHS-001  ·  현장 음향 측정  ·  SHEET 1 OF 8  ·  SCALE 1:1  ·  REV 0.9";display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.22em;color:#FF6A3D;margin-bottom:14px}
+html[data-theme=plan] .homegrid{gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);background:rgba(11,22,34,.8);counter-reset:hc}
+html[data-theme=plan] .homegrid .homecard{counter-increment:hc;position:relative;background:transparent;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:26px 22px 34px}
+html[data-theme=plan] .homegrid .homecard::before{content:counter(hc,decimal-leading-zero);position:absolute;right:16px;top:10px;font-family:var(--mono);font-size:32px;color:var(--gold)}
+html[data-theme=plan] .homegrid .homecard::after{content:"FIG. " counter(hc,decimal-leading-zero);position:absolute;left:22px;right:22px;bottom:12px;padding-top:5px;border-top:1px solid var(--line2);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--text3)}
+html[data-theme=plan] .homecard .hi{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:50% !important;width:46px;height:46px}
+html[data-theme=plan] .homecard b{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.02em}
+html[data-theme=plan] .homecard .hn{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#FF8A63;margin-bottom:8px}
+html[data-theme=plan] .homegrid .homecard:hover{background:var(--gold)}
+html[data-theme=plan] .homegrid .homecard:hover *,html[data-theme=plan] .homegrid .homecard:hover::before,html[data-theme=plan] .homegrid .homecard:hover::after{color:#0B1622 !important;border-color:#0B1622 !important}
+html[data-theme=plan] .homecard.wide{border:1px solid var(--rule);border-top:0;background:rgba(11,22,34,.8)}
+html[data-theme=plan] .btn{border-color:var(--line2);font-family:var(--mono);background:transparent}
+html[data-theme=plan] .btn.gold{background:var(--gold);border-color:var(--gold);color:#0B1622}
+html[data-theme=plan] .btn.on{background:var(--rule);color:#0B1622}
+html[data-theme=plan] .modes{background:transparent;border:1px solid var(--rule);padding:0;gap:0}
+html[data-theme=plan] .modes button{font-family:var(--mono);font-size:13px}
+html[data-theme=plan] .modes button[aria-current=page]{background:var(--gold);color:#0B1622;border-color:var(--gold)}
+html[data-theme=plan] .num b{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
+html[data-theme=plan] .num.hero{border-color:var(--gold-line)} html[data-theme=plan] .num.hero b{color:var(--gold)}
+html[data-theme=plan] .num small,html[data-theme=plan] .ph h2{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+html[data-theme=plan] .plot{border:1px solid var(--line2);background-color:rgba(8,16,25,.88)}
+html[data-theme=plan] .coach{font-family:var(--display);font-size:17px}
+html[data-theme=plan] .coach::before{background:#FF6A3D}
+html[data-theme=plan] .chipbtn.on,html[data-theme=plan] .libtag{background:var(--gold);color:#0B1622;border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -489,7 +532,7 @@ html[data-theme=vellum] .chipbtn.on{background:#16223F;color:#F6F4EE;border-colo
   <header class="top">
     <div class="brand">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#CFAE72" stroke-width="1.4"/><path d="M6 18l3-6 3 4 3-8 3 6 4-3" stroke="#CFAE72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.8</small></div>
+      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.9</small></div>
     </div>
     <nav class="modes" aria-label="측정 모드">
       <button type="button" data-mode="home" aria-current="page">홈</button>
@@ -554,7 +597,7 @@ html[data-theme=vellum] .chipbtn.on{background:#16223F;color:#F6F4EE;border-colo
           <button type="button" class="homecard" data-go="tf"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3 0 4-6 7-6s4 4 7 4 3-3 4-3"/><path d="M3 20h18"/></svg></span><b>전문가 화면</b><span class="hd">전달함수 · 위상 · 코히어런스 · 임펄스. 오디오 인터페이스를 연결해 2채널로 측정합니다.</span><span class="hn">오디오 인터페이스 권장</span></button>
         </div>
         <button type="button" class="homecard wide" data-go="lib"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M9 12h6"/></svg></span><span class="hw"><b>내 저장함</b><span class="hd">잰 값과 그때 설정을 저장해 두고, 언제든 불러와 지금 소리와 겹쳐 봅니다.</span></span><span class="hn" id="homeLibCount">아직 비어 있음</span></button>
-        <div class="themerow" id="themeRow" role="group" aria-label="테마 고르기"><span class="label">테마</span><button type="button" class="chipbtn" data-theme="classic">클래식</button><button type="button" class="chipbtn" data-theme="brut">브루탈</button><button type="button" class="chipbtn" data-theme="neon">네온</button><button type="button" class="chipbtn" data-theme="paper">페이퍼</button><button type="button" class="chipbtn" data-theme="draft">도면</button><button type="button" class="chipbtn" data-theme="museum">전시실</button><button type="button" class="chipbtn" data-theme="vellum">제도지</button></div>
+        <div class="themerow" id="themeRow" role="group" aria-label="테마 고르기"><span class="label">테마</span><button type="button" class="chipbtn" data-theme="classic">클래식</button><button type="button" class="chipbtn" data-theme="brut">브루탈</button><button type="button" class="chipbtn" data-theme="neon">네온</button><button type="button" class="chipbtn" data-theme="paper">페이퍼</button><button type="button" class="chipbtn" data-theme="draft">도면</button><button type="button" class="chipbtn" data-theme="museum">전시실</button><button type="button" class="chipbtn" data-theme="vellum">제도지</button><button type="button" class="chipbtn" data-theme="plan">설계도</button></div>
       
       </section>
 
@@ -768,7 +811,7 @@ html[data-theme=vellum] .chipbtn.on{background:#16223F;color:#F6F4EE;border-colo
 
 <div class="overlay" id="startOv">
   <div class="start">
-    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.8</small></h1>
+    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.9</small></h1>
     <ul>
       <li>맥 · 윈도 (Chrome · Edge · Safari), 아이폰 · 아이패드 (Safari), 안드로이드 (Chrome) 에서 동작합니다.</li>
       
@@ -2117,7 +2160,7 @@ function splReport() {
 /* ---------- 여러 마이크 · 여러 자리 (v0.6) ---------- */
 const MULTI = { ps: [], lv: [], snaps: [], n: 0, avg: null, sig: '', re: null, im: null, buf: null, items: [], spread: [] };
 const MIC_COLORS = [COL.live, COL.blue, COL.violet, COL.rose];
-const THEMES = { classic: '클래식', brut: '브루탈', neon: '네온', paper: '페이퍼', draft: '도면', museum: '전시실', vellum: '제도지' };
+const THEMES = { classic: '클래식', brut: '브루탈', neon: '네온', paper: '페이퍼', draft: '도면', museum: '전시실', vellum: '제도지', plan: '설계도' };
 function applyTheme(name) {
   if (!THEMES[name]) name = 'classic';
   S.theme = name; document.documentElement.dataset.theme = name;

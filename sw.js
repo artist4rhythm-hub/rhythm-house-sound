@@ -1,6 +1,6 @@
 /* 오프라인 저장 — 주소로 한 번 열면 그다음부터 인터넷 없이도 열립니다.
    온라인일 때는 항상 새 파일을 먼저 받으므로, GitHub 에 올린 업데이트가 바로 반영됩니다. */
-const VERSION = 'sa-v0.8.0';
+const VERSION = 'sa-v0.9.0';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
