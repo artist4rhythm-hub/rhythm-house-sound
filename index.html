@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0B0C0F; --panel:#121419; --panel2:#171A20; --raise:#1D2027;
@@ -21,6 +21,9 @@
   --text:#ECE7DF; --text2:#A8A296; --text3:#8E897F;
   --gold:#CFAE72; --gold-ink:#1A140A; --gold-soft:#2A2419; --gold-line:#4A3E28;
   --live:#6FD3B5; --amber:#E9A55B; --blue:#7FA9E8; --violet:#B9A2E6; --rose:#E58C8C;
+  --ok-bg:#11201B; --ok-line:#2B4A40; --warn-bg:#1E170F; --warn-line:#4D3A22; --bad-bg:#1E1212; --bad-line:#4D2A2A; --lo-line:#2A3B55;
+  --text-soft:#C9C3B8; --overlay:rgba(11,12,15,.96); --gold-hover:#DABD86; --grid:#1F232A; --grid2:#2B3038; --cursor:rgba(236,231,223,.55);
+  --display:var(--sans);
   --ok:#6FD3B5; --warn:#E9A55B; --bad:#E58C8C;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --sans:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
@@ -62,15 +65,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .btn.icon{width:44px;padding:0}
 .btn.sm.icon{width:36px}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
-.btn.gold:hover{background:#DABD86}
+.btn.gold:hover{background:var(--gold-hover)}
 .btn.on{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 .checks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--bg);font-size:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);color:var(--text2);background:transparent;font-size:12px}
-.chip.ok{color:var(--live);border-color:#2B4A40;background:#11201B}
-.chip.warn{color:var(--amber);border-color:#4D3A22;background:#1E170F}
-.chip.bad{color:var(--rose);border-color:#4D2A2A;background:#1E1212}
+.chip.ok{color:var(--live);border-color:var(--ok-line);background:var(--ok-bg)}
+.chip.warn{color:var(--amber);border-color:var(--warn-line);background:var(--warn-bg)}
+.chip.bad{color:var(--rose);border-color:var(--bad-line);background:var(--bad-bg)}
 button.chip{min-height:32px}
 .checks .label{color:var(--text3);margin-right:4px}
 
@@ -146,10 +149,10 @@ table.list td.k{font-family:var(--sans)}
 .step.now{background:var(--panel2);border-color:var(--gold-line)}
 .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;border:1.5px solid var(--line2);color:var(--text2)}
 .step.now .dot{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
-.step.done .dot{background:#11201B;border-color:#2B4A40;color:var(--live)}
+.step.done .dot{background:var(--ok-bg);border-color:var(--ok-line);color:var(--live)}
 .step .t{font-size:15px;font-weight:500;color:var(--text2)}
 .step.now .t{color:var(--text);font-weight:700}
-.step p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#C9C3B8}
+.step p{margin:6px 0 0;font-size:13px;line-height:1.65;color:var(--text-soft)}
 .step .acts{display:flex;gap:8px;margin-top:10px}
 .result{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:14px;background:var(--panel2);border:1px solid var(--gold-line)}
 .result h2{margin:0;font-size:21px;font-weight:700;line-height:1.4}
@@ -159,11 +162,11 @@ footer{display:flex;flex-wrap:wrap;gap:6px 24px;padding:9px 20px;border-top:1px 
 footer .st{color:var(--gold)}
 
 /* ---------- 시작 화면 ---------- */
-.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(11,12,15,.96);z-index:10}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--overlay);z-index:10}
 .start{max-width:560px;width:100%;display:flex;flex-direction:column;gap:20px;padding:36px;border-radius:18px;background:var(--panel);border:1px solid var(--line2)}
 .start h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em}
 .start h1 small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--gold);letter-spacing:.12em}
-.start ul{margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:#C9C3B8}
+.start ul{margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:var(--text-soft)}
 .start .err{color:var(--rose);font-size:13px;line-height:1.6;margin:0}
 
 /* 데스크톱: 한 화면에 맞추고 패널만 스크롤 */
@@ -208,7 +211,7 @@ footer .st{color:var(--gold)}
 .coach{padding:10px 20px;font-size:15px;line-height:1.5;border-bottom:1px solid var(--line);background:var(--panel);color:var(--text);min-height:44px;display:flex;align-items:center}
 .coach::before{content:"";width:8px;height:8px;border-radius:50%;margin-right:12px;flex-shrink:0;background:var(--text3)}
 .coach.ok::before{background:var(--live)} .coach.warn::before{background:var(--amber)} .coach.bad::before{background:var(--rose)}
-.coach.bad{background:#1E1212} .coach.warn{background:#1E170F}
+.coach.bad{background:var(--bad-bg)} .coach.warn{background:var(--warn-bg)}
 #app.easy aside.side{display:none} #app.easy.show-side aside.side{display:flex}
 #app.easy .delaybox,#app.easy #guideBtn{display:none}
 #app[data-mode=home] .checks,#app[data-mode=home] .meters,#app[data-mode=home] #genBtn,#app[data-mode=home] #runBtn{display:none}
@@ -220,13 +223,13 @@ footer .st{color:var(--gold)}
 .homecard:hover{border-color:var(--gold-line);background:var(--panel2)}
 .homecard .hi{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
 .homecard b{font-size:19px;font-weight:700}
-.homecard .hd{font-size:14px;line-height:1.6;color:#C9C3B8}
+.homecard .hd{font-size:14px;line-height:1.6;color:var(--text-soft)}
 .homecard .hn{margin-top:auto;font-size:12px;color:var(--gold)}
 .advice{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .advice li{padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.55}
-.advice li.hi{border-color:#4D3A22} .advice li.lo{border-color:#2A3B55} .advice li.ok{border-color:#2B4A40;color:var(--live)} .advice li.warn{color:var(--amber)}
-.num.hero.near{border-color:#4D3A22;background:#1E170F} .num.hero.near b{color:var(--amber)}
-.num.hero.over{border-color:#4D2A2A;background:#1E1212} .num.hero.over b{color:var(--rose)}
+.advice li.hi{border-color:var(--warn-line)} .advice li.lo{border-color:var(--lo-line)} .advice li.ok{border-color:var(--ok-line);color:var(--live)} .advice li.warn{color:var(--amber)}
+.num.hero.near{border-color:var(--warn-line);background:var(--warn-bg)} .num.hero.near b{color:var(--amber)}
+.num.hero.over{border-color:var(--bad-line);background:var(--bad-bg)} .num.hero.over b{color:var(--rose)}
 .cardrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
 .cardrow b{font-weight:500;min-width:190px} .cardrow span{flex:1;min-width:200px;color:var(--text2);font-size:12px}
 #printArea{display:none}
@@ -263,7 +266,7 @@ footer .st{color:var(--gold)}
 .libtag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);white-space:nowrap}
 .libact{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .libact .chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:32px;margin-right:6px}
-.btn.danger{border-color:#4D2A2A;color:var(--rose);background:#1E1212}
+.btn.danger{border-color:var(--bad-line);color:var(--rose);background:var(--bad-bg)}
 .libitem details summary{cursor:pointer;font-size:13px;color:var(--text2);min-height:28px}
 .libdl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:10px 0 0;font-size:13px}
 .libdl dt{color:var(--text2)} .libdl dd{margin:0;font-family:var(--mono)}
@@ -278,6 +281,93 @@ footer .st{color:var(--gold)}
 .prog{width:100%;max-width:260px;height:8px;border-radius:999px;background:var(--line2);overflow:hidden}
 .prog.hidden{display:none} .prog>div{height:100%;width:0;background:var(--gold);transition:width .25s linear}
 #app[data-mode=sti] #genBtn{display:none}
+
+/* ---------- v0.7: 테마 ---------- */
+.themerow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.themerow .label{font-size:13px;color:var(--text2);margin-right:4px}
+.hometitle{font-family:var(--display)}
+
+/* A · 브루탈 — 검정 · 흰 선 · 주황 한 점, 모서리 없음, 큰 글자 */
+html[data-theme=brut]{
+  --bg:#000; --panel:#000; --panel2:#0C0C0C; --raise:#161616; --line:#3A3A3A; --line2:#F4F4F4;
+  --text:#FFF; --text2:#BDBDBD; --text3:#9A9A9A; --text-soft:#D6D6D6;
+  --gold:#FF5A1F; --gold-ink:#000; --gold-soft:#000; --gold-line:#FF5A1F; --gold-hover:#FF7A47;
+  --live:#F4F4F4; --amber:#FF5A1F; --blue:#6FA8FF; --violet:#C3A6FF; --rose:#FF6B6B;
+  --ok-bg:#000; --ok-line:#F4F4F4; --warn-bg:#000; --warn-line:#FF5A1F; --bad-bg:#2A0000; --bad-line:#FF6B6B; --lo-line:#6FA8FF;
+  --overlay:rgba(0,0,0,.97); --grid:#1E1E1E; --grid2:#3D3D3D; --cursor:rgba(255,90,31,.9);
+}
+html[data-theme=brut] *{border-radius:0 !important}
+html[data-theme=brut] .hometitle{font-size:clamp(40px,7vw,88px);font-weight:900;letter-spacing:-.05em;line-height:.95;margin-bottom:14px}
+html[data-theme=brut] .homegrid{gap:0;border-top:2px solid #F4F4F4;border-left:2px solid #F4F4F4;counter-reset:hc}
+html[data-theme=brut] .homecard{border:0;border-right:2px solid #F4F4F4;border-bottom:2px solid #F4F4F4;counter-increment:hc;position:relative;padding:26px 22px}
+html[data-theme=brut] .homegrid .homecard::before{content:counter(hc,decimal-leading-zero);position:absolute;right:18px;top:14px;font-family:var(--mono);font-size:34px;color:#F4F4F4;opacity:.9}
+html[data-theme=brut] .homecard:hover{background:#FF5A1F;color:#000} html[data-theme=brut] .homecard:hover *{color:#000 !important;border-color:#000 !important}
+html[data-theme=brut] .homecard .hi{background:transparent;border:2px solid #F4F4F4;color:#F4F4F4}
+html[data-theme=brut] .homecard b{font-size:24px;font-weight:900;letter-spacing:-.03em}
+html[data-theme=brut] .homecard.wide{border:2px solid #F4F4F4;margin-top:0;border-top:0}
+html[data-theme=brut] .btn{border-width:2px;border-color:#F4F4F4;font-weight:700}
+html[data-theme=brut] .btn.gold{border-color:#FF5A1F}
+html[data-theme=brut] .modes{border:2px solid #F4F4F4;padding:0;gap:0;background:#000}
+html[data-theme=brut] .modes button[aria-current=page]{background:#F4F4F4;color:#000;border-color:#F4F4F4}
+html[data-theme=brut] .coachbar,html[data-theme=brut] header{border-bottom:2px solid #F4F4F4}
+html[data-theme=brut] .coach{font-weight:700;font-size:16px}
+html[data-theme=brut] .plot,html[data-theme=brut] .num,html[data-theme=brut] .libitem,html[data-theme=brut] .advice li,html[data-theme=brut] .tablebox{border:2px solid #F4F4F4}
+html[data-theme=brut] .num b{font-weight:500;letter-spacing:-.04em}
+html[data-theme=brut] .num.hero{background:#000;border-color:#FF5A1F}
+html[data-theme=brut] .chipbtn.on,html[data-theme=brut] .libtag{background:#FF5A1F;color:#000;border-color:#FF5A1F}
+html[data-theme=brut] .ph h2{text-transform:uppercase;font-weight:900;letter-spacing:.02em}
+
+/* B · 네온 — 잉크 남색 위 라임 · 시안, 격자 바탕, 알약 모양 */
+html[data-theme=neon]{
+  --bg:#060914; --panel:#0B1022; --panel2:#101733; --raise:#18214A; --line:#1B2547; --line2:#2C3C74;
+  --text:#EEF3FF; --text2:#A4B4DE; --text3:#8496C6; --text-soft:#C9D4F2;
+  --gold:#C8FF2E; --gold-ink:#0B1400; --gold-soft:#18230A; --gold-line:#6A8A14; --gold-hover:#DBFF6B;
+  --live:#3BE8FF; --amber:#FFB03A; --blue:#8C9BFF; --violet:#D08CFF; --rose:#FF6B8E;
+  --ok-bg:#06222A; --ok-line:#156A78; --warn-bg:#2A1C06; --warn-line:#7A5414; --bad-bg:#2B0A16; --bad-line:#8A2743; --lo-line:#3A478F;
+  --overlay:rgba(6,9,20,.96); --grid:#131B38; --grid2:#24336A; --cursor:rgba(200,255,46,.85);
+}
+html[data-theme=neon] body{background-image:linear-gradient(rgba(60,90,200,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(60,90,200,.10) 1px,transparent 1px);background-size:32px 32px}
+html[data-theme=neon] #app,html[data-theme=neon] main{background:transparent}
+html[data-theme=neon] .btn,html[data-theme=neon] select,html[data-theme=neon] input[type=text],html[data-theme=neon] input[type=number]{border-radius:999px}
+html[data-theme=neon] .homecard,html[data-theme=neon] .plot,html[data-theme=neon] .num,html[data-theme=neon] .libitem{border-radius:28px}
+html[data-theme=neon] .hometitle{font-size:clamp(34px,5vw,60px);font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,#C8FF2E,#3BE8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=neon] .homegrid .homecard:first-child{grid-column:span 2;background:linear-gradient(135deg,#18230A,#0B1022 60%);border-color:#6A8A14}
+html[data-theme=neon] .homegrid .homecard:first-child b{font-size:30px}
+html[data-theme=neon] .homecard .hi{border-radius:50%;background:#C8FF2E;color:#0B1400;border-color:#C8FF2E}
+html[data-theme=neon] .homecard:hover{border-color:#3BE8FF;box-shadow:0 0 0 1px #3BE8FF,0 12px 40px rgba(59,232,255,.12)}
+html[data-theme=neon] .btn.gold{box-shadow:0 0 24px rgba(200,255,46,.25)}
+html[data-theme=neon] .num.hero b{color:#C8FF2E;text-shadow:0 0 28px rgba(200,255,46,.35)}
+html[data-theme=neon] .modes{border-radius:999px} html[data-theme=neon] .modes button{border-radius:999px}
+@media (max-width:560px){html[data-theme=neon] .homegrid .homecard:first-child{grid-column:auto}}
+
+/* C · 페이퍼 — 종이 바탕 · 먹색 · 주홍, 명조 제목, 넓은 여백 */
+html[data-theme=paper]{
+  --bg:#EFEBE2; --panel:#FAF8F3; --panel2:#F3F0E8; --raise:#E6E1D5; --line:#D8D2C4; --line2:#1B1A17;
+  --text:#151412; --text2:#56524A; --text3:#6A665C; --text-soft:#3A3832;
+  --gold:#D2361C; --gold-ink:#FFF; --gold-soft:#F7E0DA; --gold-line:#D2361C; --gold-hover:#B92C15;
+  --live:#0A7A60; --amber:#A85400; --blue:#1F5FBF; --violet:#6A45C0; --rose:#C02B2B;
+  --ok-bg:#DCEFE8; --ok-line:#0A7A60; --warn-bg:#F6E7D2; --warn-line:#A85400; --bad-bg:#F7DCDC; --bad-line:#C02B2B; --lo-line:#1F5FBF;
+  --overlay:rgba(239,235,226,.97); --grid:#E7E2D6; --grid2:#CFC8B8; --cursor:rgba(21,20,18,.6);
+  --display:'Noto Serif KR',serif;
+}
+html[data-theme=paper] .hometitle{font-size:clamp(36px,5.5vw,68px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+html[data-theme=paper] .homegrid{gap:0;border-top:1.5px solid #1B1A17}
+html[data-theme=paper] .homecard{background:transparent;border:0;border-bottom:1.5px solid #1B1A17;border-radius:0;padding:26px 20px 26px 0}
+html[data-theme=paper] .homecard b{font-family:var(--display);font-size:24px;font-weight:700}
+html[data-theme=paper] .homecard .hi{background:transparent;border:1.5px solid #1B1A17;color:#1B1A17;border-radius:50%}
+html[data-theme=paper] .homecard:hover{background:#FAF8F3} html[data-theme=paper] .homecard:hover b{color:#D2361C}
+html[data-theme=paper] .homecard .hd{color:var(--text2)}
+html[data-theme=paper] .homecard.wide{border:1.5px solid #1B1A17;padding:20px;background:#FAF8F3}
+html[data-theme=paper] .btn{border-color:#1B1A17;border-radius:999px;background:transparent;color:#151412}
+html[data-theme=paper] .btn.gold{background:#D2361C;border-color:#D2361C;color:#FFF}
+html[data-theme=paper] .btn.on{background:#151412;color:#FAF8F3}
+html[data-theme=paper] .modes{background:transparent;border-color:#1B1A17;border-radius:999px}
+html[data-theme=paper] .modes button{border-radius:999px} html[data-theme=paper] .modes button[aria-current=page]{background:#151412;color:#FAF8F3;border-color:#151412}
+html[data-theme=paper] .num b,html[data-theme=paper] .ph h2{font-family:var(--display)}
+html[data-theme=paper] .num.hero{background:#FAF8F3;border-color:#1B1A17} html[data-theme=paper] .num.hero b{color:#D2361C}
+html[data-theme=paper] .plot{border-color:#1B1A17;border-radius:4px}
+html[data-theme=paper] .coach{font-family:var(--display);font-size:17px}
+html[data-theme=paper] .chipbtn.on{background:#151412;color:#FAF8F3;border-color:#151412}
 </style>
 </head>
 <body>
@@ -285,7 +375,7 @@ footer .st{color:var(--gold)}
   <header class="top">
     <div class="brand">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" stroke="#CFAE72" stroke-width="1.4"/><path d="M6 18l3-6 3 4 3-8 3 6 4-3" stroke="#CFAE72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.6</small></div>
+      <div><b id="productName">[제품 이름]</b><br><small>현장 음향 측정 · v0.7</small></div>
     </div>
     <nav class="modes" aria-label="측정 모드">
       <button type="button" data-mode="home" aria-current="page">홈</button>
@@ -350,6 +440,7 @@ footer .st{color:var(--gold)}
           <button type="button" class="homecard" data-go="tf"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3 0 4-6 7-6s4 4 7 4 3-3 4-3"/><path d="M3 20h18"/></svg></span><b>전문가 화면</b><span class="hd">전달함수 · 위상 · 코히어런스 · 임펄스. 오디오 인터페이스를 연결해 2채널로 측정합니다.</span><span class="hn">오디오 인터페이스 권장</span></button>
         </div>
         <button type="button" class="homecard wide" data-go="lib"><span class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M9 12h6"/></svg></span><span class="hw"><b>내 저장함</b><span class="hd">잰 값과 그때 설정을 저장해 두고, 언제든 불러와 지금 소리와 겹쳐 봅니다.</span></span><span class="hn" id="homeLibCount">아직 비어 있음</span></button>
+        <div class="themerow" id="themeRow" role="group" aria-label="테마 고르기"><span class="label">테마</span><button type="button" class="chipbtn" data-theme="classic">클래식</button><button type="button" class="chipbtn" data-theme="brut">브루탈</button><button type="button" class="chipbtn" data-theme="neon">네온</button><button type="button" class="chipbtn" data-theme="paper">페이퍼</button></div>
       
       </section>
 
@@ -426,6 +517,14 @@ footer .st{color:var(--gold)}
       <!-- RTA -->
       <section data-view="rta" class="hidden" style="display:flex;flex-direction:column;gap:10px;flex:1">
         <div class="tools">
+          <label for="rtaType">그래프</label>
+          <select id="rtaType"><option value="auto">자동</option><option value="bars">막대</option><option value="line">선</option><option value="area">채운 선</option><option value="spectro">스펙트로그래프 (시간 흐름)</option></select>
+          <label for="rtaSpeed">반응 속도</label>
+          <select id="rtaSpeed"><option value="1">아주 빠르게 (0.15초)</option><option value="2">빠르게 (0.3초)</option><option value="4">조금 빠르게 (0.6초)</option><option value="8">보통 (1.2초)</option><option value="16">느리게 (2.4초)</option><option value="32">아주 느리게 (4.8초)</option></select>
+          <label for="rtaW">가중</label>
+          <select id="rtaW"><option value="Z">없음 (Z)</option><option value="A">A</option><option value="C">C</option></select>
+          <label for="rtaSpan">세로 범위</label>
+          <select id="rtaSpan"><option value="full">전체</option><option value="auto">자동 확대 (60 dB)</option></select>
           <label for="rtaBand">대역</label>
           <select id="rtaBand"><option value="1">1/1 옥타브</option><option value="3">1/3 옥타브</option><option value="6">1/6 옥타브</option><option value="12">1/12 옥타브</option><option value="24">1/24 옥타브</option><option value="48">1/48 옥타브</option></select>
           <button type="button" class="btn sm" id="peakBtn" aria-pressed="false">최대값 유지</button>
@@ -555,7 +654,7 @@ footer .st{color:var(--gold)}
 
 <div class="overlay" id="startOv">
   <div class="start">
-    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.6</small></h1>
+    <h1><span id="startName">[제품 이름]</span><small>현장 음향 측정 · 시제품 v0.7</small></h1>
     <ul>
       <li>맥 · 윈도 (Chrome · Edge · Safari), 아이폰 · 아이패드 (Safari), 안드로이드 (Chrome) 에서 동작합니다.</li>
       
@@ -1041,7 +1140,7 @@ const RS = 1 << 17, MASK = RS - 1;
 const TICK_MS = 80;
 const Q_MIN = 10;                              // 딜레이 찾기 신뢰 기준
 const COL = { live: '#6FD3B5', amber: '#E9A55B', ivory: '#ECE7DF', blue: '#7FA9E8', violet: '#B9A2E6', rose: '#E58C8C', gold: '#CFAE72',
-  grid: '#1F232A', grid2: '#2B3038', text2: '#A8A296', text3: '#8E897F', bg: '#121419' };
+  grid: '#1F232A', grid2: '#2B3038', text2: '#A8A296', text3: '#8E897F', bg: '#121419', cursor: 'rgba(236,231,223,.55)' };
 const TRACE_COLORS = [COL.amber, COL.blue, COL.violet, COL.rose, '#9BCF7A', '#E3CF7E', '#7FD0D8'];
 const DISP_N = 480;
 const dispF = Float64Array.from({ length: DISP_N }, (_, i) => 20 * Math.pow(1000, i / (DISP_N - 1)));
@@ -1062,7 +1161,7 @@ const soundSpeed = () => 331.3 + 0.606 * S.temp;
 
 /* ---------------- 상태 ---------------- */
 const NCH = 4;                                   // 받을 수 있는 입력 채널 수 (브라우저가 주는 만큼만 쓰임)
-const DEF = { splTarget: 85, space: '', mode: 'home', refSrc: 'in1', measSrc: 'in2', res: 'mtw', avg: 8, smooth: 12, range: 20, temp: 20,
+const DEF = { theme: 'classic', rtaType: 'auto', rtaW: 'Z', rtaSpan: 'full', splTarget: 85, space: '', mode: 'home', refSrc: 'in1', measSrc: 'in2', res: 'mtw', avg: 8, smooth: 12, range: 20, temp: 20,
   rtaBand: 3, rtaRef: false, irEtc: false, splW: 'A', splT: 'F', ringSens: true, avgShow: true,
   gen: { type: 'pink', freq: 1000, level: -24, out: 'both' }, inputId: '', outputId: '', calOffset: null, calPts: null, calName: '' };
 const S = Object.assign({}, DEF, store.get('sa.settings', {}));
@@ -1552,7 +1651,7 @@ function renderTF() {
     P.mag.line(dispF, TF.mag, { color: COL.live, width: 2.3, coh: TF.coh });
   }
   if (S.cursor && S.cursor.kind === 'freq') {
-    for (const p of [P.ph, P.coh, P.mag]) p.vline(S.cursor.v, 'rgba(236,231,223,.55)');
+    for (const p of [P.ph, P.coh, P.mag]) p.vline(S.cursor.v, COL.cursor);
     const i = nearestIdx(S.cursor.v);
     setCursor(fmtHz(S.cursor.v) + ' · 크기 ' + fmtDb(TF.mag[i]) + ' dB · 위상 ' + (isFinite(TF.ph[i]) ? minus(TF.ph[i].toFixed(0)) + '°' : '—') + ' · 코히어런스 ' + TF.coh[i].toFixed(2));
   }
@@ -1574,31 +1673,67 @@ function rtaData(nOv) {
   }
   return { n, centers, vals, ref };
 }
+const SPG = { cv: null, g: null, w: 0, h: 0, top: -20 };
+function spgColor(t) {
+  const st = [[0, 6, 7, 10], [0.3, 38, 22, 92], [0.55, 178, 48, 96], [0.8, 246, 142, 40], [1, 255, 244, 204]];
+  t = Math.max(0, Math.min(1, t)); let i = 1; while (i < st.length - 1 && t > st[i][0]) i++;
+  const a = st[i - 1], b = st[i], u = (t - a[0]) / (b[0] - a[0]);
+  return 'rgb(' + Math.round(a[1] + (b[1] - a[1]) * u) + ',' + Math.round(a[2] + (b[2] - a[2]) * u) + ',' + Math.round(a[3] + (b[3] - a[3]) * u) + ')';
+}
+function renderSpectro(d, vals) {
+  const p = P.rta, o = p.o, W = Math.max(10, Math.round(p.w - o.padL - o.padR)), H = Math.max(10, Math.round(p.h - o.padT - o.padB)), ROW = 3;
+  if (!SPG.cv || SPG.w !== W || SPG.h !== H) { SPG.cv = document.createElement('canvas'); SPG.cv.width = W; SPG.cv.height = H; SPG.g = SPG.cv.getContext('2d'); SPG.g.fillStyle = 'rgb(6,7,10)'; SPG.g.fillRect(0, 0, W, H); SPG.w = W; SPG.h = H; }
+  if (S.running) {
+    let mx = -Infinity; for (let i = 0; i < vals.length; i++) if (isFinite(vals[i]) && vals[i] > mx) mx = vals[i];
+    if (isFinite(mx)) SPG.top = mx > SPG.top ? mx : SPG.top * 0.995 + mx * 0.005;
+    const g = SPG.g; g.drawImage(SPG.cv, 0, ROW);
+    const lx = d.centers.map(c => p.X(c) - o.padL); let j = 0;
+    for (let x = 0; x < W; x += 2) { while (j < lx.length - 1 && Math.abs(lx[j + 1] - x) <= Math.abs(lx[j] - x)) j++; g.fillStyle = spgColor((vals[j] - (SPG.top - 60)) / 60); g.fillRect(x, 0, 2, ROW); }
+  }
+  const o2 = o.ylabels; o.ylabels = false; p.frame(); o.ylabels = o2;
+  p.g.drawImage(SPG.cv, o.padL, o.padT, W, H);
+  p.g.save(); p.g.fillStyle = COL.text3; p.g.font = '11px "IBM Plex Mono", monospace'; p.g.textAlign = 'right'; p.g.textBaseline = 'middle';
+  p.g.fillText('지금', o.padL - 6, o.padT + 6); p.g.fillText('↓ 과거', o.padL - 6, o.padT + H - 8); p.g.restore();
+}
 function renderRTA() {
   const d = rtaData(), off = S.calOffset != null;
-  P.rta.o.ymin = off ? 20 : -100; P.rta.o.ymax = off ? 120 : 0;
-  $('rtaUnit').textContent = off ? '단위: dB SPL (보정됨)' : '단위: dBFS (보정 전)';
-  const key = d.n + ':' + d.centers.length;
+  let vals = d.vals, ref = d.ref;
+  if (S.rtaW !== 'Z') { const wf = S.rtaW === 'A' ? DSP.aWeight : DSP.cWeight; vals = Float64Array.from(d.vals, (v, i) => v + 20 * Math.log10(wf(d.centers[i]) + 1e-12)); ref = Float64Array.from(d.ref, (v, i) => v + 20 * Math.log10(wf(d.centers[i]) + 1e-12)); }
+  const dd = { n: d.n, centers: d.centers, vals, ref };
+  $('rtaUnit').textContent = (off ? '단위: dB SPL (보정됨)' : '단위: dBFS (보정 전)') + (S.rtaW !== 'Z' ? ' · ' + S.rtaW + ' 가중' : '');
+  const key = d.n + ':' + d.centers.length + ':' + S.rtaW;
   if (peak.key !== key) { peak.vals = null; peak.key = key; }
-  if (S.peakHold) { if (!peak.vals) peak.vals = Float64Array.from(d.vals); else for (let i = 0; i < d.vals.length; i++) if (d.vals[i] > peak.vals[i] || !isFinite(peak.vals[i])) peak.vals[i] = d.vals[i]; }
-  P.rta.frame();
-  for (const t of visTraces('rta')) {
-    if (t.n <= 3) P.rta.bars(t.centers, t.vals, t.n, t.color, 0.35); else P.rta.line(t.centers, t.vals, { color: t.color, width: 1.4 });
+  if (S.peakHold) { if (!peak.vals) peak.vals = Float64Array.from(vals); else for (let i = 0; i < vals.length; i++) if (vals[i] > peak.vals[i] || !isFinite(peak.vals[i])) peak.vals[i] = vals[i]; }
+  RTA_LAST = dd;
+  const type = S.rtaType === 'auto' ? (d.n <= 3 ? 'bars' : 'line') : S.rtaType;
+  if (type === 'spectro') { renderSpectro(d, vals); }
+  else {
+    if (S.rtaSpan === 'auto') {
+      let mx = -Infinity; for (let i = 0; i < vals.length; i++) if (isFinite(vals[i]) && vals[i] > mx) mx = vals[i];
+      const want = isFinite(mx) ? Math.ceil((mx + 6) / 10) * 10 : (off ? 120 : 0);
+      if (renderRTA.top == null || want > renderRTA.top || want < renderRTA.top - 10) renderRTA.top = want;
+      P.rta.o.ymax = renderRTA.top; P.rta.o.ymin = renderRTA.top - 60;
+    } else { P.rta.o.ymin = off ? 20 : -100; P.rta.o.ymax = off ? 120 : 0; }
+    P.rta.frame();
+    for (const t of visTraces('rta')) {
+      if (t.n <= 3 && type === 'bars') P.rta.bars(t.centers, t.vals, t.n, t.color, 0.35); else P.rta.line(t.centers, t.vals, { color: t.color, width: 1.4 });
+    }
+    if (type === 'bars') {
+      const n = Math.min(d.n, 24);
+      P.rta.bars(d.centers, vals, n, COL.live, 0.85);
+      if (S.rtaRef) P.rta.bars(d.centers, ref, n * 3, COL.amber, 0.6);
+      if (S.peakHold && peak.vals) { const g = P.rta.g, h = Math.pow(2, 1 / (2 * n)); g.save(); g.fillStyle = COL.gold; for (let i = 0; i < d.centers.length; i++) { if (!isFinite(peak.vals[i])) continue; const x0 = P.rta.X(d.centers[i] / h) + 1.5, x1 = P.rta.X(d.centers[i] * h) - 1.5; g.fillRect(x0, P.rta.Y(peak.vals[i]) - 1, Math.max(1, x1 - x0), 2); } g.restore(); }
+    } else {
+      if (type === 'area') P.rta.area(d.centers, vals, COL.live, 0.22);
+      if (S.rtaRef) P.rta.line(d.centers, ref, { color: COL.amber, width: 1.4, alpha: 0.8 });
+      P.rta.line(d.centers, vals, { color: COL.live, width: 2 });
+      if (S.peakHold && peak.vals) P.rta.line(d.centers, peak.vals, { color: COL.gold, width: 1.2, alpha: 0.9 });
+    }
   }
-  if (d.n <= 3) {
-    P.rta.bars(d.centers, d.vals, d.n, COL.live, 0.85);
-    if (S.rtaRef) P.rta.bars(d.centers, d.ref, d.n * 3, COL.amber, 0.6);
-    if (S.peakHold && peak.vals) { const g = P.rta.g, h = Math.pow(2, 1 / (2 * d.n)); g.save(); g.fillStyle = COL.gold; for (let i = 0; i < d.centers.length; i++) { if (!isFinite(peak.vals[i])) continue; const x0 = P.rta.X(d.centers[i] / h) + 1.5, x1 = P.rta.X(d.centers[i] * h) - 1.5; g.fillRect(x0, P.rta.Y(peak.vals[i]) - 1, x1 - x0, 2); } g.restore(); }
-  } else {
-    if (S.rtaRef) P.rta.line(d.centers, d.ref, { color: COL.amber, width: 1.4, alpha: 0.8 });
-    P.rta.line(d.centers, d.vals, { color: COL.live, width: 2 });
-    if (S.peakHold && peak.vals) P.rta.line(d.centers, peak.vals, { color: COL.gold, width: 1.2, alpha: 0.9 });
-  }
-  RTA_LAST = d;
   if (S.cursor && S.cursor.kind === 'freq') {
-    P.rta.vline(S.cursor.v, 'rgba(236,231,223,.55)');
-    let bi = 0, bd = 1e9; d.centers.forEach((c, i) => { const dd = Math.abs(Math.log(c / S.cursor.v)); if (dd < bd) { bd = dd; bi = i; } });
-    setCursor(fmtHz(d.centers[bi]) + ' 대역 · ' + (isFinite(d.vals[bi]) ? minus(d.vals[bi].toFixed(1)) : '—') + (off ? ' dB SPL' : ' dBFS'));
+    if (type !== 'spectro') P.rta.vline(S.cursor.v, COL.cursor);
+    let bi = 0, bd = 1e9; d.centers.forEach((c, i) => { const q = Math.abs(Math.log(c / S.cursor.v)); if (q < bd) { bd = q; bi = i; } });
+    setCursor(fmtHz(d.centers[bi]) + ' 대역 · ' + (isFinite(vals[bi]) ? minus(vals[bi].toFixed(1)) : '—') + (off ? ' dB SPL' : ' dBFS'));
   }
 }
 let RTA_LAST = null;
@@ -1624,7 +1759,7 @@ function renderIR() {
   const pk = pi * 1000 / FS;
   P.ir.vline(pk, COL.gold, [3, 3], '가장 큰 도착 ' + minus(pk.toFixed(2)) + ' ms');
   $('irNote').textContent = '보정 딜레이 ' + minus((S.delay * 1000 / FS).toFixed(2)) + ' ms 를 0 으로 놓고 표시 · 전체 도착 ' + minus((S.delay * 1000 / FS + pk).toFixed(2)) + ' ms · 해상도 ' + (N / 1024) + 'K';
-  if (S.cursor && S.cursor.kind === 'time') { P.ir.vline(S.cursor.v, 'rgba(236,231,223,.55)'); setCursor(minus(S.cursor.v.toFixed(2)) + ' ms · ' + minus((S.cursor.v / 1000 * soundSpeed()).toFixed(2)) + ' m'); }
+  if (S.cursor && S.cursor.kind === 'time') { P.ir.vline(S.cursor.v, COL.cursor); setCursor(minus(S.cursor.v.toFixed(2)) + ' ms · ' + minus((S.cursor.v / 1000 * soundSpeed()).toFixed(2)) + ' m'); }
 }
 
 /* ---------- 음량 ---------- */
@@ -1722,7 +1857,7 @@ function renderRing(cands) {
       td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
     });
   }
-  if (S.cursor && S.cursor.kind === 'freq') { P.ring.vline(S.cursor.v, 'rgba(236,231,223,.55)'); const i = nearestIdx(S.cursor.v); setCursor(fmtHz(S.cursor.v) + ' · ' + ys[i].toFixed(1) + ' dBFS'); }
+  if (S.cursor && S.cursor.kind === 'freq') { P.ring.vline(S.cursor.v, COL.cursor); const i = nearestIdx(S.cursor.v); setCursor(fmtHz(S.cursor.v) + ' · ' + ys[i].toFixed(1) + ' dBFS'); }
 }
 
 /* ---------- 소리 균형 (쉬운 EQ 도우미) ---------- */
@@ -1868,6 +2003,18 @@ function splReport() {
 /* ---------- 여러 마이크 · 여러 자리 (v0.6) ---------- */
 const MULTI = { ps: [], lv: [], snaps: [], n: 0, avg: null, sig: '', re: null, im: null, buf: null, items: [], spread: [] };
 const MIC_COLORS = [COL.live, COL.blue, COL.violet, COL.rose];
+const THEMES = { classic: '클래식', brut: '브루탈', neon: '네온', paper: '페이퍼' };
+function applyTheme(name) {
+  if (!THEMES[name]) name = 'classic';
+  S.theme = name; document.documentElement.dataset.theme = name;
+  const cs = getComputedStyle(document.documentElement), v = (k) => cs.getPropertyValue(k).trim();
+  for (const k of ['live', 'amber', 'blue', 'violet', 'rose', 'gold', 'grid', 'grid2', 'text2', 'text3', 'cursor']) { const x = v('--' + k); if (x) COL[k] = x; }
+  MIC_COLORS[0] = COL.live; MIC_COLORS[1] = COL.blue; MIC_COLORS[2] = COL.violet; MIC_COLORS[3] = COL.rose;
+  const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = v('--bg');
+  document.querySelectorAll('#themeRow button').forEach(b => { const on = b.dataset.theme === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  MULTI.sig = ''; BAL.sig = ''; SPG.cv = null;
+  if (S.started) { if (S.mode === 'rt') renderRT(); else if (S.mode === 'sti') renderSTI(); else if (!S.running) render(); }
+}
 function multiBands(ps) {
   const N = 16384, w = DSP.hann(N); let sw2 = 0; for (let i = 0; i < N; i++) sw2 += w[i] * w[i];
   const off = S.calOffset == null ? 0 : S.calOffset, h = Math.pow(2, 1 / 6), out = new Float64Array(THIRD.length);
@@ -2335,7 +2482,7 @@ function captureTrace(name) {
     t = { id: Date.now() + '' + Math.floor(Math.random() * 1000), type, name: name || '측정 ' + (traces.filter(x => x.type === 'tf').length + 1), color: nextColor(type), on: true, at: Date.now(),
       mag: r2(TF.mag), ph: r2(TF.ph), coh: r2(TF.coh), delayMs: +(S.delay * 1000 / FS).toFixed(2) };
   } else {
-    const d = RTA_LAST || rtaData();
+    const d = rtaData();
     t = { id: Date.now() + '' + Math.floor(Math.random() * 1000), type, name: name || 'RTA ' + (traces.filter(x => x.type === 'rta').length + 1), color: nextColor(type), on: true, at: Date.now(),
       n: d.n, centers: Array.from(d.centers), vals: r2(d.vals) };
   }
@@ -2506,6 +2653,9 @@ function bindUI() {
   sel('rangeSel', 'range', () => { P.mag.o.ymin = -S.range; P.mag.o.ymax = S.range; P.mag.o.ystep = S.range / 4; }, true);
   sel('tempIn', 'temp', () => { updateDelayBox(); renderWizResult(); }, true);
   sel('rtaBand', 'rtaBand', () => { peak.vals = null; }, true);
+  sel('rtaType', 'rtaType', () => { SPG.cv = null; }); sel('rtaW', 'rtaW', () => { peak.vals = null; }); sel('rtaSpan', 'rtaSpan', () => { renderRTA.top = null; });
+  { const sp = $('rtaSpeed'); sp.value = String(S.avg); sp.onchange = () => { const a = $('avgSel'); a.value = sp.value; a.dispatchEvent(new Event('change')); }; $('avgSel').addEventListener('change', () => { sp.value = $('avgSel').value; }); }
+  document.querySelectorAll('#themeRow button').forEach(b => b.onclick = () => { applyTheme(b.dataset.theme); saveSettings(); });
   $('rtaRef').checked = S.rtaRef; $('rtaRef').onchange = (e) => { S.rtaRef = e.target.checked; saveSettings(); };
   $('peakBtn').onclick = () => { S.peakHold = !S.peakHold; $('peakBtn').classList.toggle('on', S.peakHold); $('peakBtn').setAttribute('aria-pressed', String(S.peakHold)); if (!S.peakHold) peak.vals = null; };
   $('peakReset').onclick = () => { peak.vals = null; };
@@ -2630,7 +2780,8 @@ function init() {
   if (location.protocol === 'file:' && IS_MOBILE) { $('startErr').textContent = errorText({ name: 'NoMedia' }); $('startErr').classList.remove('hidden'); }
   window.addEventListener('resize', () => { if (!S.running) render(); });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+const init2 = () => { init(); applyTheme(S.theme); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init2); else init2();
 })();
 
 </script>
